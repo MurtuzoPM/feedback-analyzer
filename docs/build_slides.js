@@ -211,7 +211,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
     { text: " ", options: { breakLine: true, fontSize: 6 } },
     { text: "We report every language separately and flag low-confidence predictions for a human to check.", options: {} },
   ], { x: 6.4, y: 1.35, w: 3.1, h: 3.6, fontSize: 14 });
-  s.addNotes(`Speaker: ${SPEAKERS.models}. Fairness across languages is part of our ethics plan. Big pre-trained models are trained mostly on English and Russian, so Tajik results are weaker. Our own Tajik labels help. The test set is small (15 comments per language), so these numbers have wide uncertainty; we say this openly in the report.`);
+  s.addNotes(`Speaker: ${SPEAKERS.models} (then hand over to Murtuzo for slide 9). Fairness across languages is part of our ethics plan. Big pre-trained models are trained mostly on English and Russian, so Tajik results are weaker. Our own Tajik labels help. The test set is small (15 comments per language), so these numbers have wide uncertainty; we say this openly in the report.`);
 
   // ============================================================ 9 Summary + recommendations
   pres.addSection({ title: "Demo and reflection" });
@@ -228,7 +228,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
     { text: "Transparent by design", options: { bold: true, color: C.text2, fontSize: 16, breakLine: true } },
     { text: "Every action links to its evidence comments", options: {} },
   ], { x: 6.2, y: 1.25, w: 3.3, h: 3.7, fontSize: 13 });
-  s.addNotes(`Speaker: ${SPEAKERS.demo}. The recommendation engine is a small expert system: each rule links a topic and multilingual keywords to a concrete action, for example "upload slides 24 hours before class". It fires only on negative comments, and its priority grows with the number of mentions and how negative the topic is. Summaries work offline; an LLM can rewrite them, grounded in our statistics and citing comment ids.`);
+  s.addNotes(`Speaker: ${SPEAKERS.intro}. The recommendation engine is a small expert system: each rule links a topic and multilingual keywords to a concrete action, for example "upload slides 24 hours before class". It fires only on negative comments, and its priority grows with the number of mentions and how negative the topic is. Summaries work offline; an LLM can rewrite them, grounded in our statistics and citing comment ids.`);
 
   // ============================================================ 10 Live demo
   s = content("Live demo", "Demo and reflection");
@@ -274,7 +274,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
     text(s, h, { x: 0.75, y, w: 2.6, h: 0.8, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
     text(s, d, { x: 3.4, y, w: 5.9, h: 0.8, fontSize: 14, valign: "middle" });
   });
-  s.addNotes("All four members: each person names one challenge from their own part and what they learned. Keep each to about 20 seconds.");
+  s.addNotes("Full spoken script for every member: docs/SPEAKER_NOTES.md. All four members: each person names one challenge from their own part and what they learned. Keep each to about 20 seconds.");
 
   // ============================================================ 13 Close
   s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Demo and reflection" });
