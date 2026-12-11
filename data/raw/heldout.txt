@@ -1,0 +1,47 @@
+# Held-out test comments, written separately in a more informal style.
+# NEVER used for training. Format: language|sentiment|topic|text
+en|positive|teaching|Honestly the teacher made me like statistics for the first time, huge thanks
+en|neutral|teaching|Can't complain about the lecturer but proofs could be explained a bit slower
+en|negative|teaching|He never explains why, just writes formulas on the board and leaves
+en|positive|materials|The Moodle page was super organised, everything in one place
+en|neutral|materials|The reading pack is about 200 pages
+en|negative|materials|Slides look like they were made 15 years ago and have typos everywhere
+en|positive|workload|Manageable course, I could also keep my part-time job
+en|neutral|workload|About two assignments per month
+en|negative|workload|I slept 4 hours a night during project weeks because of this module
+en|positive|assessment|Clear marking scheme and quick results, thank you
+en|neutral|assessment|The final exam is open book
+en|negative|assessment|Got 40% on the essay and zero comments explaining why
+en|positive|facilities|Lab PCs are fast now that they upgraded them
+en|neutral|facilities|We were in the old building this term
+en|negative|facilities|Room 210 has no ventilation, people were falling asleep
+ru|positive|teaching|Лучший преподаватель на факультете, объясняет так, что понятно даже мне
+ru|neutral|teaching|Преподаватель нормальный, но иногда отвлекается от темы
+ru|negative|teaching|Лектор опаздывает на каждое занятие и уходит раньше
+ru|positive|materials|Видео с разбором задач просто спасение
+ru|neutral|materials|Учебник на английском, есть русский перевод в библиотеке
+ru|negative|materials|В презентациях одни картинки без объяснений, по ним ничего не понять
+ru|positive|workload|Задания посильные, сроки адекватные
+ru|neutral|workload|Две лабораторные в месяц и курсовая
+ru|negative|workload|Из-за этого курса я не спал всю сессию, задания бесконечные
+ru|positive|assessment|Экзамен честный, всё было по пройденному материалу
+ru|neutral|assessment|Экзамен устный, по билетам
+ru|negative|assessment|Поставили неуд без объяснения причин
+ru|positive|facilities|Наконец-то поменяли старые компьютеры, работать стало приятно
+ru|neutral|facilities|Занятия проходят во втором корпусе
+ru|negative|facilities|В аудитории не работает проектор уже месяц
+tg|positive|teaching|Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам
+tg|neutral|teaching|Муаллим хуб аст, аммо баъзан аз мавзӯъ дур меравад
+tg|negative|teaching|Муаллим ҳар дарс дер меояд ва барвақт меравад
+tg|positive|materials|Видеоҳои ҳалли масъалаҳо хеле фоиданок буданд
+tg|neutral|materials|Китоби дарсӣ бо забони англисӣ аст
+tg|negative|materials|Дар презентатсияҳо танҳо расмҳо ҳастанд, ҳеҷ чиз фаҳмо нест
+tg|positive|workload|Супоришҳо осон нестанд, вале мӯҳлатҳо мувофиқанд
+tg|neutral|workload|Дар як моҳ ду кори лабораторӣ ва як кори курсӣ
+tg|negative|workload|Аз сабаби ин фан тамоми ҳафта хоб накардам
+tg|positive|assessment|Имтиҳон одилона буд, ҳама саволҳо аз мавзӯъҳои гузашта буданд
+tg|neutral|assessment|Имтиҳон шифоҳӣ аст
+tg|negative|assessment|Баҳои паст гузоштанд ва сабабашро нагуфтанд
+tg|positive|facilities|Компютерҳои кӯҳнаро иваз карданд, ҳоло кор кардан осон аст
+tg|neutral|facilities|Дарсҳо дар бинои дуюм мегузаранд
+tg|negative|facilities|Проектор дар синфхона як моҳ боз кор намекунад

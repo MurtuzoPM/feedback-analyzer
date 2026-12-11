@@ -1,0 +1,46 @@
+text,language,sentiment,topic
+"Honestly the teacher made me like statistics for the first time, huge thanks",en,positive,teaching
+Can't complain about the lecturer but proofs could be explained a bit slower,en,neutral,teaching
+"He never explains why, just writes formulas on the board and leaves",en,negative,teaching
+"The Moodle page was super organised, everything in one place",en,positive,materials
+The reading pack is about 200 pages,en,neutral,materials
+Slides look like they were made 15 years ago and have typos everywhere,en,negative,materials
+"Manageable course, I could also keep my part-time job",en,positive,workload
+About two assignments per month,en,neutral,workload
+I slept 4 hours a night during project weeks because of this module,en,negative,workload
+"Clear marking scheme and quick results, thank you",en,positive,assessment
+The final exam is open book,en,neutral,assessment
+Got 40% on the essay and zero comments explaining why,en,negative,assessment
+Lab PCs are fast now that they upgraded them,en,positive,facilities
+We were in the old building this term,en,neutral,facilities
+"Room 210 has no ventilation, people were falling asleep",en,negative,facilities
+"Лучший преподаватель на факультете, объясняет так, что понятно даже мне",ru,positive,teaching
+"Преподаватель нормальный, но иногда отвлекается от темы",ru,neutral,teaching
+Лектор опаздывает на каждое занятие и уходит раньше,ru,negative,teaching
+Видео с разбором задач просто спасение,ru,positive,materials
+"Учебник на английском, есть русский перевод в библиотеке",ru,neutral,materials
+"В презентациях одни картинки без объяснений, по ним ничего не понять",ru,negative,materials
+"Задания посильные, сроки адекватные",ru,positive,workload
+Две лабораторные в месяц и курсовая,ru,neutral,workload
+"Из-за этого курса я не спал всю сессию, задания бесконечные",ru,negative,workload
+"Экзамен честный, всё было по пройденному материалу",ru,positive,assessment
+"Экзамен устный, по билетам",ru,neutral,assessment
+Поставили неуд без объяснения причин,ru,negative,assessment
+"Наконец-то поменяли старые компьютеры, работать стало приятно",ru,positive,facilities
+Занятия проходят во втором корпусе,ru,neutral,facilities
+В аудитории не работает проектор уже месяц,ru,negative,facilities
+"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам",tg,positive,teaching
+"Муаллим хуб аст, аммо баъзан аз мавзӯъ дур меравад",tg,neutral,teaching
+Муаллим ҳар дарс дер меояд ва барвақт меравад,tg,negative,teaching
+Видеоҳои ҳалли масъалаҳо хеле фоиданок буданд,tg,positive,materials
+Китоби дарсӣ бо забони англисӣ аст,tg,neutral,materials
+"Дар презентатсияҳо танҳо расмҳо ҳастанд, ҳеҷ чиз фаҳмо нест",tg,negative,materials
+"Супоришҳо осон нестанд, вале мӯҳлатҳо мувофиқанд",tg,positive,workload
+Дар як моҳ ду кори лабораторӣ ва як кори курсӣ,tg,neutral,workload
+Аз сабаби ин фан тамоми ҳафта хоб накардам,tg,negative,workload
+"Имтиҳон одилона буд, ҳама саволҳо аз мавзӯъҳои гузашта буданд",tg,positive,assessment
+Имтиҳон шифоҳӣ аст,tg,neutral,assessment
+Баҳои паст гузоштанд ва сабабашро нагуфтанд,tg,negative,assessment
+"Компютерҳои кӯҳнаро иваз карданд, ҳоло кор кардан осон аст",tg,positive,facilities
+Дарсҳо дар бинои дуюм мегузаранд,tg,neutral,facilities
+Проектор дар синфхона як моҳ боз кор намекунад,tg,negative,facilities

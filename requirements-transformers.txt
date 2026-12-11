@@ -1,0 +1,6 @@
+# Optional: Hugging Face models (XLM-RoBERTa sentiment, mDeBERTa zero-shot topics)
+# For a smaller CPU-only torch: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+transformers>=4.45
+sentencepiece>=0.2
+protobuf>=4.25

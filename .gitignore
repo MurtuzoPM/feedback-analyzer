@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets: never commit API keys
+.env
+.streamlit/secrets.toml
+
+# Large / regenerable files
+results/transformer_cache.npz
+results/eval_log.txt
+
+# Office lock files
+~$*

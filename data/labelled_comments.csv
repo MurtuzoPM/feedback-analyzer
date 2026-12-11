@@ -1,0 +1,322 @@
+text,language,sentiment,topic
+The lecturer explains difficult concepts in a very clear and patient way.,en,positive,teaching
+The teacher always answered our questions and made the lectures interesting.,en,positive,teaching
+"I really enjoyed the teacher's real-life examples, they made the theory click.",en,positive,teaching
+Our instructor is enthusiastic and clearly cares about whether we understand.,en,positive,teaching
+"Best teacher I had this year, very approachable during office hours.",en,positive,teaching
+The way the professor connected each topic to industry practice was excellent.,en,positive,teaching
+"Lectures were engaging and well organised, I never felt lost.",en,positive,teaching
+The tutor gave helpful individual explanations when I struggled with recursion.,en,positive,teaching
+The lecturer mostly read from the slides but covered the syllabus.,en,neutral,teaching
+"Teaching was fine overall, similar to other courses.",en,neutral,teaching
+The instructor speaks fast; it would help to slow down a little.,en,neutral,teaching
+"Lectures were average, some parts clear and some less so.",en,neutral,teaching
+The teacher was sometimes late but usually made up the time.,en,neutral,teaching
+I attended only half the lectures so I can't judge the teaching fully.,en,neutral,teaching
+"The professor's style is traditional, mostly theory on the board.",en,neutral,teaching
+Could the lecturer give a short recap at the start of each class?,en,neutral,teaching
+The lecturer rushed through the material and ignored our questions.,en,negative,teaching
+Explanations were confusing and the teacher seemed unprepared.,en,negative,teaching
+The instructor was rarely available and did not reply to emails.,en,negative,teaching
+Lectures were boring; he just read the slides word for word.,en,negative,teaching
+I felt the teacher was dismissive when students asked for help.,en,negative,teaching
+"Very hard to follow the lectures, the pace was far too fast.",en,negative,teaching
+The tutor kept cancelling classes without notice.,en,negative,teaching
+"Teaching quality was poor, I learned more from YouTube than from class.",en,negative,teaching
+The slides are well structured and great for revision.,en,positive,materials
+Lecture recordings on Moodle saved me before the exam.,en,positive,materials
+The textbook chapters matched the lectures perfectly.,en,positive,materials
+Lab worksheets had clear step-by-step instructions.,en,positive,materials
+The extra reading list and practice notebooks were really useful.,en,positive,materials
+I liked that all materials were uploaded before each class.,en,positive,materials
+The worked examples in the handouts helped me a lot.,en,positive,materials
+Course notes are detailed and easy to understand.,en,positive,materials
+Slides are uploaded on Moodle each week.,en,neutral,materials
+The course uses the standard textbook from the library.,en,neutral,materials
+Materials were okay but some files were in a different format.,en,neutral,materials
+Handouts covered the basics; more examples would be nice.,en,neutral,materials
+"Some readings were in English only, others had translations.",en,neutral,materials
+"The notes are long, I usually read them before the test.",en,neutral,materials
+Lab files were provided as Jupyter notebooks.,en,neutral,materials
+It would be useful to have the slides as PDF too.,en,neutral,materials
+The slides are full of text and impossible to follow.,en,negative,materials
+Half of the links on Moodle were broken all semester.,en,negative,materials
+"Materials were outdated, the code examples did not even run.",en,negative,materials
+"No lecture notes were provided, we had to find everything ourselves.",en,negative,materials
+The textbook is too expensive and not available in the library.,en,negative,materials
+"Slides were uploaded after the lecture, too late to prepare.",en,negative,materials
+The handouts had many mistakes and contradicted the lectures.,en,negative,materials
+"Videos had terrible sound quality, I couldn't hear anything.",en,negative,materials
+The workload was balanced and manageable alongside other courses.,en,positive,workload
+Weekly tasks were small enough to finish on time.,en,positive,workload
+I liked that the homework built up gradually.,en,positive,workload
+"Reasonable amount of work, I never felt overwhelmed.",en,positive,workload
+The project was spread across the semester so there was no last-minute panic.,en,positive,workload
+Deadlines were well planned and did not clash with other modules.,en,positive,workload
+The amount of practice was just right to learn the skills.,en,positive,workload
+Assignments took effort but the time given was realistic.,en,positive,workload
+The course takes about six hours per week outside class.,en,neutral,workload
+Workload is similar to other third-year courses.,en,neutral,workload
+Some weeks were busy and others were quiet.,en,neutral,workload
+There are weekly homework tasks and one group project.,en,neutral,workload
+Deadlines were mostly at the end of the month.,en,neutral,workload
+It is a heavy course but that is expected for this level.,en,neutral,workload
+Please spread the deadlines a bit more evenly next year.,en,neutral,workload
+The lab hours are long but they count toward the grade.,en,neutral,workload
+"Far too much homework, I was working every weekend.",en,negative,workload
+"Three big assignments were due in the same week, it was impossible.",en,negative,workload
+The workload is unrealistic for a 6-credit course.,en,negative,workload
+"We had tasks every single day, no time for other subjects.",en,negative,workload
+The group project took more time than all my other courses combined.,en,negative,workload
+Deadlines kept changing and the work piled up at the end.,en,negative,workload
+"I was exhausted, the amount of reading was way too much.",en,negative,workload
+Too many small tasks with very short deadlines.,en,negative,workload
+Grading was fair and the rubric was clear from the start.,en,positive,assessment
+I got detailed feedback on my assignment which helped me improve.,en,positive,assessment
+The exam questions matched what we practised in class.,en,positive,assessment
+"Marks were returned quickly, within a week.",en,positive,assessment
+The quizzes were a good way to check my understanding.,en,positive,assessment
+I appreciated that the final exam was not the only thing that mattered.,en,positive,assessment
+The assessment criteria were transparent and well explained.,en,positive,assessment
+The mock exam helped me prepare well for the final.,en,positive,assessment
+The final exam is worth 60 percent of the grade.,en,neutral,assessment
+"There were two quizzes, a midterm and a final.",en,neutral,assessment
+The grading rubric was shared in week three.,en,neutral,assessment
+The exam was a mix of multiple choice and written questions.,en,neutral,assessment
+"Feedback came with the marks, usually a few comments.",en,neutral,assessment
+Could we have one more practice test before the midterm?,en,neutral,assessment
+The midterm was of medium difficulty.,en,neutral,assessment
+Assessment is mostly individual with one group project.,en,neutral,assessment
+The exam had questions on topics we never covered.,en,negative,assessment
+"Grading was inconsistent, my friend got more marks for the same answer.",en,negative,assessment
+We waited two months for our grades with no feedback at all.,en,negative,assessment
+The rubric was never explained so I did not know what was expected.,en,negative,assessment
+The midterm was unreasonably hard and too long for the time given.,en,negative,assessment
+Marks felt random and nobody explained the deductions.,en,negative,assessment
+"Feedback was just a number, no comments on what was wrong.",en,negative,assessment
+The test was announced only two days before.,en,negative,assessment
+The new computer lab is excellent and every PC works.,en,positive,facilities
+Classrooms were comfortable and the projector was clear.,en,positive,facilities
+Wi-Fi in the library was fast and reliable this semester.,en,positive,facilities
+The lab had all the software we needed already installed.,en,positive,facilities
+I liked the quiet study rooms near the lecture hall.,en,positive,facilities
+Air conditioning in the lab made long sessions comfortable.,en,positive,facilities
+Equipment in the electronics lab was modern and well maintained.,en,positive,facilities
+"Good room, good sound system, easy to hear from the back.",en,positive,facilities
+Classes were held in room 305 on the third floor.,en,neutral,facilities
+The lab has about thirty computers.,en,neutral,facilities
+Wi-Fi works in some rooms but not in others.,en,neutral,facilities
+Lectures moved to a bigger hall in the second half.,en,neutral,facilities
+The library is open until 8 pm.,en,neutral,facilities
+Some computers in the lab are newer than others.,en,neutral,facilities
+"The room is fine, nothing special.",en,neutral,facilities
+The projector could be replaced next year.,en,neutral,facilities
+Half of the lab computers did not turn on.,en,negative,facilities
+"The classroom was too small, many students had to stand.",en,negative,facilities
+Wi-Fi kept disconnecting so we could not access Moodle in class.,en,negative,facilities
+The room was freezing in winter and the heating never worked.,en,negative,facilities
+The projector was so dim that we could not read the slides.,en,negative,facilities
+The lab software was outdated and kept crashing.,en,negative,facilities
+"No power sockets for laptops, my battery died every lecture.",en,negative,facilities
+"The building is noisy, construction during lectures was terrible.",en,negative,facilities
+Преподаватель объясняет сложные темы очень понятно и терпеливо.,ru,positive,teaching
+"Лекции интересные, преподаватель приводит много примеров из жизни.",ru,positive,teaching
+"Очень доброжелательный преподаватель, всегда отвечает на вопросы.",ru,positive,teaching
+"Лектор умеет заинтересовать, на занятиях никогда не скучно.",ru,positive,teaching
+Спасибо преподавателю за подробные объяснения на консультациях.,ru,positive,teaching
+"Отличная подача материала, всё логично и по порядку.",ru,positive,teaching
+"Преподаватель видит, кто отстаёт, и помогает индивидуально.",ru,positive,teaching
+"Преподаватель в основном читает со слайдов, но программу проходит.",ru,neutral,teaching
+"Лекции обычные, как и в других курсах.",ru,neutral,teaching
+"Преподаватель говорит быстро, хотелось бы чуть медленнее.",ru,neutral,teaching
+"Иногда объяснения понятные, иногда нет.",ru,neutral,teaching
+"Я посещал не все занятия, поэтому сложно оценить преподавание.",ru,neutral,teaching
+Хорошо бы в начале занятия делать краткое повторение.,ru,neutral,teaching
+"Стиль преподавания традиционный, в основном теория.",ru,neutral,teaching
+Преподаватель торопится и не отвечает на вопросы студентов.,ru,negative,teaching
+"Объяснения запутанные, кажется, что лектор не готовился.",ru,negative,teaching
+На письма преподаватель не отвечает неделями.,ru,negative,teaching
+"Лекции скучные, он просто читает слайды.",ru,negative,teaching
+"Преподаватель грубо реагирует, когда просишь объяснить ещё раз.",ru,negative,teaching
+"Слишком быстрый темп, ничего не успеваю понять.",ru,negative,teaching
+Занятия часто отменяли без предупреждения.,ru,negative,teaching
+"Слайды хорошо структурированы, по ним удобно готовиться.",ru,positive,materials
+Записи лекций в Moodle очень помогли перед экзаменом.,ru,positive,materials
+Методички с пошаговыми инструкциями к лабораторным просто супер.,ru,positive,materials
+"Все материалы выкладываются заранее, это очень удобно.",ru,positive,materials
+Учебник полностью соответствует лекциям.,ru,positive,materials
+Примеры с решениями в раздаточных материалах очень полезны.,ru,positive,materials
+Конспекты подробные и понятные.,ru,positive,materials
+Слайды выкладывают в Moodle каждую неделю.,ru,neutral,materials
+Используется стандартный учебник из библиотеки.,ru,neutral,materials
+"Материалы нормальные, но примеров могло быть больше.",ru,neutral,materials
+Часть литературы только на английском языке.,ru,neutral,materials
+Лабораторные файлы даются в формате Jupyter.,ru,neutral,materials
+Было бы удобно получать слайды в PDF.,ru,neutral,materials
+"Конспекты длинные, читаю их перед контрольной.",ru,neutral,materials
+"Слайды перегружены текстом, по ним невозможно учиться.",ru,negative,materials
+Половина ссылок в Moodle не работает.,ru,negative,materials
+"Материалы устарели, примеры кода даже не запускаются.",ru,negative,materials
+"Конспектов нет вообще, всё ищем сами.",ru,negative,materials
+"В методичке много ошибок, она противоречит лекциям.",ru,negative,materials
+"Слайды выкладывают уже после лекции, готовиться поздно.",ru,negative,materials
+"На видеозаписях ужасный звук, ничего не слышно.",ru,negative,materials
+"Нагрузка сбалансированная, успеваю и по другим предметам.",ru,positive,workload
+"Домашние задания небольшие, всё можно сделать вовремя.",ru,positive,workload
+"Объём работы разумный, перегрузки не было.",ru,positive,workload
+"Проект распределён на весь семестр, без авралов в конце.",ru,positive,workload
+Сроки сдачи хорошо продуманы и не пересекаются с другими курсами.,ru,positive,workload
+"Практики ровно столько, сколько нужно.",ru,positive,workload
+"Задания требуют усилий, но времени на них достаточно.",ru,positive,workload
+На курс уходит примерно шесть часов в неделю вне занятий.,ru,neutral,workload
+Нагрузка как на других курсах третьего года.,ru,neutral,workload
+"Какие-то недели загруженные, какие-то свободные.",ru,neutral,workload
+Каждую неделю домашнее задание и один групповой проект.,ru,neutral,workload
+"Курс тяжёлый, но для этого уровня это ожидаемо.",ru,neutral,workload
+Хотелось бы распределить дедлайны более равномерно.,ru,neutral,workload
+"Лабораторные долгие, но они входят в оценку.",ru,neutral,workload
+"Слишком много домашних заданий, работаю все выходные.",ru,negative,workload
+"Три больших задания в одну неделю, это нереально.",ru,negative,workload
+Нагрузка совершенно не соответствует количеству кредитов.,ru,negative,workload
+"Задания каждый день, на другие предметы времени нет.",ru,negative,workload
+"Групповой проект отнимает больше времени, чем все остальные курсы.",ru,negative,workload
+"Дедлайны постоянно переносили, и всё накопилось в конце.",ru,negative,workload
+"Очень много чтения, я просто выгорел.",ru,negative,workload
+"Оценивание справедливое, критерии понятны с самого начала.",ru,positive,assessment
+"Получил подробный отзыв на работу, это помогло исправить ошибки.",ru,positive,assessment
+"Вопросы на экзамене соответствовали тому, что мы решали на занятиях.",ru,positive,assessment
+"Оценки выставляют быстро, в течение недели.",ru,positive,assessment
+Пробный экзамен очень помог подготовиться.,ru,positive,assessment
+"Нравится, что итоговая оценка складывается из нескольких частей.",ru,positive,assessment
+"Тесты помогают проверить, насколько я понял тему.",ru,positive,assessment
+Итоговый экзамен составляет 60 процентов оценки.,ru,neutral,assessment
+"Было два теста, промежуточный и итоговый экзамен.",ru,neutral,assessment
+Критерии оценивания выложили на третьей неделе.,ru,neutral,assessment
+Экзамен состоит из тестовой и письменной части.,ru,neutral,assessment
+Можно ли добавить ещё один пробный тест перед промежуточным?,ru,neutral,assessment
+Промежуточный экзамен средней сложности.,ru,neutral,assessment
+Вместе с оценкой обычно даются короткие комментарии.,ru,neutral,assessment
+"На экзамене были вопросы по темам, которые мы не проходили.",ru,negative,assessment
+"Оценивание несправедливое, за одинаковые ответы разные баллы.",ru,negative,assessment
+Оценки ждали два месяца и без всяких комментариев.,ru,negative,assessment
+Критерии оценивания так и не объяснили.,ru,negative,assessment
+"Промежуточный экзамен слишком сложный, и времени не хватило.",ru,negative,assessment
+"Баллы снимают непонятно за что, никто не объясняет.",ru,negative,assessment
+О контрольной сообщили всего за два дня.,ru,negative,assessment
+"Новый компьютерный класс отличный, все компьютеры работают.",ru,positive,facilities
+"Аудитории удобные, проектор хорошо видно.",ru,positive,facilities
+Wi-Fi в библиотеке в этом семестре быстрый и стабильный.,ru,positive,facilities
+В лаборатории установлены все нужные программы.,ru,positive,facilities
+Оборудование в лаборатории современное и исправное.,ru,positive,facilities
+"Хороший звук в аудитории, слышно даже с последних рядов.",ru,positive,facilities
+"В классе есть кондиционер, долгие занятия проходят комфортно.",ru,positive,facilities
+Занятия проходили в аудитории 305 на третьем этаже.,ru,neutral,facilities
+В компьютерном классе около тридцати компьютеров.,ru,neutral,facilities
+Wi-Fi работает в одних аудиториях и не работает в других.,ru,neutral,facilities
+Во втором полугодии лекции перенесли в большую аудиторию.,ru,neutral,facilities
+Библиотека работает до восьми вечера.,ru,neutral,facilities
+"Аудитория нормальная, ничего особенного.",ru,neutral,facilities
+"Проектор, возможно, стоит заменить в следующем году.",ru,neutral,facilities
+Половина компьютеров в классе не включается.,ru,negative,facilities
+"Аудитория слишком маленькая, многим приходится стоять.",ru,negative,facilities
+"Wi-Fi постоянно отключается, невозможно зайти в Moodle.",ru,negative,facilities
+"Зимой в аудитории холодно, отопление не работает.",ru,negative,facilities
+"Проектор такой тусклый, что слайды не видно.",ru,negative,facilities
+Программы в лаборатории устаревшие и постоянно вылетают.,ru,negative,facilities
+"Нет розеток для ноутбуков, батарея садится на каждой лекции.",ru,negative,facilities
+Муаллим мавзӯъҳои мураккабро хеле фаҳмо ва бо сабр мефаҳмонад.,tg,positive,teaching
+"Дарсҳо шавқоваранд, муаллим мисолҳои зиёди ҳаётӣ меорад.",tg,positive,teaching
+"Омӯзгор ҳамеша ба саволҳои мо ҷавоб медиҳад, хеле меҳрубон аст.",tg,positive,teaching
+"Тарзи баёни мавзӯъ аъло аст, ҳама чиз мантиқӣ ва пай дар пай.",tg,positive,teaching
+Ташаккур ба муаллим барои маслиҳатҳои муфассал баъд аз дарс.,tg,positive,teaching
+Муаллим донишҷӯёни қафомондаро мебинад ва ба онҳо кӯмак мекунад.,tg,positive,teaching
+"Беҳтарин омӯзгори ин сол, дарсҳояш ҳеҷ гоҳ дилгиркунанда нестанд.",tg,positive,teaching
+"Муаллим асосан аз слайдҳо мехонад, вале барномаро пурра мегузарад.",tg,neutral,teaching
+"Дарсҳо оддӣ буданд, мисли дигар фанҳо.",tg,neutral,teaching
+"Муаллим тез гап мезанад, беҳтар мебуд каме оҳистатар.",tg,neutral,teaching
+"Баъзан фаҳмондадиҳӣ фаҳмо аст, баъзан не.",tg,neutral,teaching
+"Ман ба ҳамаи дарсҳо наомадам, барои ҳамин баҳо додан душвор аст.",tg,neutral,teaching
+"Хуб мешуд, ки дар аввали ҳар дарс такрори кӯтоҳ бошад.",tg,neutral,teaching
+Муаллим шитоб мекунад ва ба саволҳои донишҷӯён ҷавоб намедиҳад.,tg,negative,teaching
+"Фаҳмондадиҳӣ печида аст, гӯё муаллим ба дарс тайёр набуд.",tg,negative,teaching
+"Дарсҳо дилгиркунандаанд, ӯ танҳо слайдҳоро мехонад.",tg,negative,teaching
+"Суръати дарс хеле тез аст, ман чизе намефаҳмам.",tg,negative,teaching
+Дарсҳо бисёр вақт бе огоҳӣ бекор карда мешуданд.,tg,negative,teaching
+Муаллим ба паёмҳо ҳафтаҳо ҷавоб намедиҳад.,tg,negative,teaching
+"Вақте ки дубора пурсидем, муаллим дағалона ҷавоб дод.",tg,negative,teaching
+"Слайдҳо хуб сохта шудаанд, барои тайёрӣ ба имтиҳон қулайанд.",tg,positive,materials
+Сабтҳои лексияҳо дар Moodle пеш аз имтиҳон хеле кӯмак карданд.,tg,positive,materials
+"Ҳамаи маводҳо пешакӣ гузошта мешаванд, ин хеле қулай аст.",tg,positive,materials
+Китоби дарсӣ пурра ба лексияҳо мувофиқ аст.,tg,positive,materials
+Дастурҳои қадам ба қадам барои корҳои лабораторӣ аъло буданд.,tg,positive,materials
+Конспектҳо муфассал ва фаҳмо мебошанд.,tg,positive,materials
+Слайдҳо ҳар ҳафта ба Moodle гузошта мешаванд.,tg,neutral,materials
+Аз китоби стандартии китобхона истифода мебарем.,tg,neutral,materials
+"Маводҳо бад нестанд, вале мисолҳо метавонистанд зиёдтар бошанд.",tg,neutral,materials
+Қисми адабиёт танҳо бо забони англисӣ аст.,tg,neutral,materials
+"Хуб мешуд, ки слайдҳо дар шакли PDF низ бошанд.",tg,neutral,materials
+Файлҳои лабораторӣ дар шакли Jupyter дода мешаванд.,tg,neutral,materials
+"Слайдҳо пур аз матн мебошанд, аз онҳо омӯхтан ғайриимкон аст.",tg,negative,materials
+Нисфи пайвандҳо дар Moodle кор намекунанд.,tg,negative,materials
+"Маводҳо кӯҳна шудаанд, мисолҳои код ҳатто кор намекунанд.",tg,negative,materials
+"Конспект умуман нест, ҳама чизро худамон ҷустуҷӯ мекунем.",tg,negative,materials
+Дар дастурамал хатогиҳо зиёданд ва ба лексияҳо мувофиқ нестанд.,tg,negative,materials
+"Слайдҳоро пас аз лексия мегузоранд, барои тайёрӣ дер мешавад.",tg,negative,materials
+"Садои видеоҳо хеле бад аст, ҳеҷ чиз шунида намешавад.",tg,negative,materials
+"Сарбории дарсӣ мувозинат дорад, ба дигар фанҳо ҳам вақт мерасад.",tg,positive,workload
+"Вазифаҳои хонагӣ хурданд, ҳамаашро сари вақт иҷро кардан мумкин аст.",tg,positive,workload
+"Ҳаҷми кор оқилона буд, хастагии зиёд ҳис накардам.",tg,positive,workload
+"Лоиҳа дар тамоми семестр тақсим шуда буд, дар охир шитоб набуд.",tg,positive,workload
+Мӯҳлатҳо хуб банақша гирифта шуда буданд.,tg,positive,workload
+"Машқ ҳамон қадар аст, ки лозим аст.",tg,positive,workload
+Барои ин фан ҳафтае тақрибан шаш соат вақт сарф мешавад.,tg,neutral,workload
+Сарборӣ мисли дигар фанҳои курси сеюм аст.,tg,neutral,workload
+"Баъзе ҳафтаҳо серкор буданд, баъзеашон не.",tg,neutral,workload
+Ҳар ҳафта вазифаи хонагӣ ва як лоиҳаи гурӯҳӣ ҳаст.,tg,neutral,workload
+"Хуб мешуд, ки мӯҳлатҳо баробартар тақсим карда шаванд.",tg,neutral,workload
+"Фан вазнин аст, вале барои ин сатҳ ин табиӣ аст.",tg,neutral,workload
+"Вазифаи хонагӣ аз ҳад зиёд аст, ҳамаи рӯзҳои истироҳат кор мекунам.",tg,negative,workload
+"Се супориши калон дар як ҳафта, ин ғайриимкон аст.",tg,negative,workload
+Сарборӣ ба миқдори кредитҳо умуман мувофиқ нест.,tg,negative,workload
+"Ҳар рӯз супориш медиҳанд, ба фанҳои дигар вақт намемонад.",tg,negative,workload
+Лоиҳаи гурӯҳӣ аз ҳамаи фанҳои дигар якҷоя вақти бештар мегирад.,tg,negative,workload
+Мӯҳлатҳо доимо иваз мешуданд ва ҳама кор дар охир ҷамъ шуд.,tg,negative,workload
+"Хондании аз ҳад зиёд, ман тамоман хаста шудам.",tg,negative,workload
+"Баҳогузорӣ одилона аст, меъёрҳо аз аввал фаҳмо буданд.",tg,positive,assessment
+"Ба кори ман шарҳи муфассал доданд, ин барои ислоҳи хатоҳо кӯмак кард.",tg,positive,assessment
+"Саволҳои имтиҳон ба он чи дар дарс машқ кардем, мувофиқ буданд.",tg,positive,assessment
+"Баҳоҳоро зуд, дар давоми як ҳафта мегузоранд.",tg,positive,assessment
+Имтиҳони озмоишӣ барои тайёрӣ хеле кӯмак кард.,tg,positive,assessment
+Тестҳо барои санҷидани фаҳмиши ман хубанд.,tg,positive,assessment
+Имтиҳони ниҳоӣ 60 фоизи баҳоро ташкил медиҳад.,tg,neutral,assessment
+"Ду тест, имтиҳони мобайнӣ ва ниҳоӣ буданд.",tg,neutral,assessment
+Меъёрҳои баҳогузорӣ дар ҳафтаи сеюм гузошта шуданд.,tg,neutral,assessment
+Имтиҳон аз қисми тестӣ ва хаттӣ иборат аст.,tg,neutral,assessment
+Метавонем пеш аз имтиҳони мобайнӣ боз як тести озмоишӣ дошта бошем?,tg,neutral,assessment
+Имтиҳони мобайнӣ сатҳи миёна дошт.,tg,neutral,assessment
+"Дар имтиҳон саволҳо аз мавзӯъҳое буданд, ки мо нагузашта будем.",tg,negative,assessment
+"Баҳогузорӣ беадолатона аст, барои ҷавобҳои якхела холҳои гуногун доданд.",tg,negative,assessment
+Ду моҳ баҳоҳоро интизор шудем ва ягон шарҳ надоданд.,tg,negative,assessment
+Меъёрҳои баҳогузорӣ ҳеҷ гоҳ фаҳмонда нашуданд.,tg,negative,assessment
+Имтиҳони мобайнӣ хеле душвор буд ва вақт нарасид.,tg,negative,assessment
+Холҳоро бесабаб кам мекунанд ва касе намефаҳмонад.,tg,negative,assessment
+Дар бораи санҷиш танҳо ду рӯз пеш хабар доданд.,tg,negative,assessment
+"Синфхонаи нави компютерӣ аъло аст, ҳамаи компютерҳо кор мекунанд.",tg,positive,facilities
+Синфхонаҳо бароҳатанд ва проектор хуб намоён аст.,tg,positive,facilities
+Интернети Wi-Fi дар китобхона ин семестр тез ва устувор буд.,tg,positive,facilities
+Дар лаборатория ҳамаи барномаҳои зарурӣ насб шудаанд.,tg,positive,facilities
+Таҷҳизоти лаборатория муосир ва солим аст.,tg,positive,facilities
+"Садо дар синфхона хуб аст, аз қатори охир ҳам шунида мешавад.",tg,positive,facilities
+Дарсҳо дар синфхонаи 305 дар ошёнаи сеюм мегузаштанд.,tg,neutral,facilities
+Дар синфхонаи компютерӣ тақрибан сӣ компютер ҳаст.,tg,neutral,facilities
+"Wi-Fi дар баъзе синфхонаҳо кор мекунад, дар баъзеи дигар не.",tg,neutral,facilities
+Китобхона то соати ҳашти бегоҳ кор мекунад.,tg,neutral,facilities
+"Синфхона муқаррарӣ аст, чизи махсус нест.",tg,neutral,facilities
+Шояд соли оянда проекторро иваз кардан лозим бошад.,tg,neutral,facilities
+Нисфи компютерҳои синфхона фурӯзон намешаванд.,tg,negative,facilities
+"Синфхона хеле хурд аст, бисёриҳо истода мемонанд.",tg,negative,facilities
+"Wi-Fi доимо қатъ мешавад, ба Moodle даромадан ғайриимкон аст.",tg,negative,facilities
+"Зимистон дар синфхона хунук аст, гармидиҳӣ кор намекунад.",tg,negative,facilities
+"Проектор хеле хира аст, слайдҳо намоён нестанд.",tg,negative,facilities
+Барномаҳо дар лаборатория кӯҳнаанд ва доимо қатъ мешаванд.,tg,negative,facilities
+"Барои ноутбукҳо розетка нест, батарея дар ҳар лексия тамом мешавад.",tg,negative,facilities

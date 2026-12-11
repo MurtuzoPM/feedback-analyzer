@@ -1,0 +1,421 @@
+response_id,course,semester,rating,comment
+1,MATH1010 Calculus I,Fall 2026,2,The tutor kept cancelling classes without notice.
+2,COMP2041 Databases,Spring 2026,4,"Иногда объяснения понятные, иногда нет."
+3,MATH1010 Calculus I,Fall 2026,2,"Дар презентатсияҳо танҳо расмҳо ҳастанд, ҳеҷ чиз фаҳмо нест"
+4,COMP3071 Artificial Intelligence,Spring 2026,5,"Домашние задания небольшие, всё можно сделать вовремя."
+5,ENGL1001 Academic English,Fall 2026,5,"Задания требуют усилий, но времени на них достаточно."
+6,MATH1010 Calculus I,Fall 2026,3,Барои ин фан ҳафтае тақрибан шаш соат вақт сарф мешавад.
+7,MATH1010 Calculus I,Fall 2026,1,"Оценивание несправедливое, за одинаковые ответы разные баллы."
+8,COMP3071 Artificial Intelligence,Fall 2026,4,Конспекты подробные и понятные. Студ. билет 2024100321.
+9,COMP3071 Artificial Intelligence,Fall 2026,4,Конспектҳо муфассал ва фаҳмо мебошанд.
+10,COMP2041 Databases,Fall 2026,5,The worked examples in the handouts helped me a lot.
+11,ENGL1001 Academic English,Fall 2026,2,Холҳоро бесабаб кам мекунанд ва касе намефаҳмонад.
+12,ENGL1001 Academic English,Fall 2026,3,Materials were okay but some files were in a different format.
+13,COMP2041 Databases,Fall 2026,3,The grading rubric was shared in week three.
+14,ENGL1001 Academic English,Fall 2026,3,It is a heavy course but that is expected for this level.
+15,ENGL1001 Academic English,Fall 2026,5,Спасибо преподавателю за подробные объяснения на консультациях.
+16,COMP3071 Artificial Intelligence,Fall 2026,5,I liked that all materials were uploaded before each class.
+17,MATH1010 Calculus I,Fall 2026,4,The assessment criteria were transparent and well explained.
+18,ENGL1001 Academic English,Fall 2026,3,"Учебник на английском, есть русский перевод в библиотеке"
+19,MATH1010 Calculus I,Fall 2026,3,Экзамен состоит из тестовой и письменной части.
+20,COMP3071 Artificial Intelligence,Fall 2026,5,"Lectures were engaging and well organised, I never felt lost."
+21,MATH1010 Calculus I,Fall 2026,1,Deadlines kept changing and the work piled up at the end.
+22,MATH1010 Calculus I,Spring 2026,5,"Задания требуют усилий, но времени на них достаточно."
+23,MATH1010 Calculus I,Spring 2026,5,"Лектор умеет заинтересовать, на занятиях никогда не скучно."
+24,MATH1010 Calculus I,Spring 2026,2,Wi-Fi kept disconnecting so we could not access Moodle in class. My student ID is 2023104587.
+25,COMP3071 Artificial Intelligence,Spring 2026,4,"I really enjoyed the teacher's real-life examples, they made the theory click."
+26,MATH1010 Calculus I,Spring 2026,4,Преподаватель объясняет сложные темы очень понятно и терпеливо.
+27,COMP2041 Databases,Spring 2026,2,"На видеозаписях ужасный звук, ничего не слышно."
+28,ENGL1001 Academic English,Fall 2026,5,Китоби дарсӣ пурра ба лексияҳо мувофиқ аст.
+29,MATH1010 Calculus I,Spring 2026,3,Промежуточный экзамен средней сложности.
+30,MATH1010 Calculus I,Fall 2026,2,Slides look like they were made 15 years ago and have typos everywhere
+31,ENGL1001 Academic English,Fall 2026,5,Преподаватель объясняет сложные темы очень понятно и терпеливо.
+32,COMP2041 Databases,Fall 2026,4,"Задания посильные, сроки адекватные"
+33,ENGL1001 Academic English,Spring 2026,3,"Было два теста, промежуточный и итоговый экзамен."
+34,ENGL1001 Academic English,Fall 2026,3,"Конспекты длинные, читаю их перед контрольной."
+35,COMP2041 Databases,Spring 2026,1,"He never explains why, just writes formulas on the board and leaves"
+36,COMP2041 Databases,Fall 2026,3,The course uses the standard textbook from the library.
+37,COMP3071 Artificial Intelligence,Spring 2026,2,The rubric was never explained so I did not know what was expected.
+38,COMP2041 Databases,Spring 2026,5,"Аудитории удобные, проектор хорошо видно."
+39,MATH1010 Calculus I,Spring 2026,5,The way the professor connected each topic to industry practice was excellent.
+40,MATH1010 Calculus I,Fall 2026,3,Wi-Fi работает в одних аудиториях и не работает в других.
+41,ENGL1001 Academic English,Fall 2026,1,"The classroom was too small, many students had to stand."
+42,MATH1010 Calculus I,Fall 2026,5,Deadlines were well planned and did not clash with other modules. Contact me at a.karimova@student.example.edu if needed.
+43,ENGL1001 Academic English,Fall 2026,4,Видео с разбором задач просто спасение
+44,COMP3071 Artificial Intelligence,Fall 2026,5,Equipment in the electronics lab was modern and well maintained.
+45,COMP3071 Artificial Intelligence,Spring 2026,4,"Хуб мешуд, ки мӯҳлатҳо баробартар тақсим карда шаванд."
+46,COMP2041 Databases,Fall 2026,3,"Стиль преподавания традиционный, в основном теория. Пишите на r.saidov@student.example.edu."
+47,MATH1010 Calculus I,Fall 2026,1,"He never explains why, just writes formulas on the board and leaves"
+48,COMP3071 Artificial Intelligence,Spring 2026,1,Too many small tasks with very short deadlines.
+49,MATH1010 Calculus I,Spring 2026,3,There are weekly homework tasks and one group project.
+50,COMP2041 Databases,Spring 2026,2,The room was freezing in winter and the heating never worked.
+51,ENGL1001 Academic English,Spring 2026,5,"Reasonable amount of work, I never felt overwhelmed."
+52,COMP2041 Databases,Fall 2026,2,"Лекции скучные, он просто читает слайды."
+53,MATH1010 Calculus I,Spring 2026,5,The new computer lab is excellent and every PC works.
+54,ENGL1001 Academic English,Spring 2026,5,"Задания посильные, сроки адекватные"
+55,MATH1010 Calculus I,Fall 2026,4,"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам"
+56,ENGL1001 Academic English,Fall 2026,3,"Муаллим тез гап мезанад, беҳтар мебуд каме оҳистатар."
+57,COMP2041 Databases,Spring 2026,1,Преподаватель торопится и не отвечает на вопросы студентов.
+58,COMP3071 Artificial Intelligence,Fall 2026,2,"Слишком много домашних заданий, работаю все выходные. Мой номер +992 93 555 12 34."
+59,MATH1010 Calculus I,Fall 2026,4,"Дарсҳо шавқоваранд, муаллим мисолҳои зиёди ҳаётӣ меорад."
+60,ENGL1001 Academic English,Fall 2026,4,The lecturer explains difficult concepts in a very clear and patient way.
+61,COMP3071 Artificial Intelligence,Fall 2026,4,"Очень доброжелательный преподаватель, всегда отвечает на вопросы."
+62,COMP3071 Artificial Intelligence,Fall 2026,5,Конспектҳо муфассал ва фаҳмо мебошанд.
+63,ENGL1001 Academic English,Fall 2026,4,The tutor gave helpful individual explanations when I struggled with recursion.
+64,MATH1010 Calculus I,Spring 2026,4,The teacher always answered our questions and made the lectures interesting.
+65,COMP3071 Artificial Intelligence,Spring 2026,5,Our instructor is enthusiastic and clearly cares about whether we understand.
+66,COMP3071 Artificial Intelligence,Spring 2026,5,The mock exam helped me prepare well for the final.
+67,COMP3071 Artificial Intelligence,Spring 2026,2,"Три больших задания в одну неделю, это нереально."
+68,MATH1010 Calculus I,Fall 2026,4,Course notes are detailed and easy to understand.
+69,ENGL1001 Academic English,Spring 2026,5,Equipment in the electronics lab was modern and well maintained.
+70,MATH1010 Calculus I,Fall 2026,1,Преподаватель торопится и не отвечает на вопросы студентов.
+71,COMP3071 Artificial Intelligence,Fall 2026,5,Оборудование в лаборатории современное и исправное.
+72,COMP3071 Artificial Intelligence,Fall 2026,4,"Сарбории дарсӣ мувозинат дорад, ба дигар фанҳо ҳам вақт мерасад."
+73,COMP3071 Artificial Intelligence,Fall 2026,5,"Оценки выставляют быстро, в течение недели."
+74,COMP2041 Databases,Spring 2026,1,"Лекции скучные, он просто читает слайды."
+75,MATH1010 Calculus I,Spring 2026,4,Handouts covered the basics; more examples would be nice.
+76,COMP2041 Databases,Fall 2026,2,Лектор опаздывает на каждое занятие и уходит раньше
+77,ENGL1001 Academic English,Spring 2026,5,The textbook chapters matched the lectures perfectly.
+78,COMP2041 Databases,Spring 2026,5,"Тесты помогают проверить, насколько я понял тему."
+79,MATH1010 Calculus I,Spring 2026,4,"Задания требуют усилий, но времени на них достаточно."
+80,ENGL1001 Academic English,Fall 2026,4,Вместе с оценкой обычно даются короткие комментарии. Мой номер +992 93 555 12 34.
+81,MATH1010 Calculus I,Fall 2026,1,The test was announced only two days before.
+82,MATH1010 Calculus I,Fall 2026,5,"Best teacher I had this year, very approachable during office hours."
+83,COMP3071 Artificial Intelligence,Fall 2026,1,Критерии оценивания так и не объяснили.
+84,COMP2041 Databases,Fall 2026,5,"Задания требуют усилий, но времени на них достаточно."
+85,ENGL1001 Academic English,Fall 2026,5,"Оценивание справедливое, критерии понятны с самого начала."
+86,ENGL1001 Academic English,Spring 2026,3,Итоговый экзамен составляет 60 процентов оценки.
+87,COMP2041 Databases,Fall 2026,2,The test was announced only two days before.
+88,COMP3071 Artificial Intelligence,Spring 2026,2,"Нет розеток для ноутбуков, батарея садится на каждой лекции."
+89,COMP2041 Databases,Spring 2026,5,The amount of practice was just right to learn the skills.
+90,COMP2041 Databases,Spring 2026,3,We were in the old building this term
+91,COMP3071 Artificial Intelligence,Fall 2026,2,"Дедлайны постоянно переносили, и всё накопилось в конце."
+92,COMP3071 Artificial Intelligence,Fall 2026,3,The projector could be replaced next year.
+93,COMP2041 Databases,Spring 2026,5,The mock exam helped me prepare well for the final.
+94,ENGL1001 Academic English,Fall 2026,5,The teacher always answered our questions and made the lectures interesting.
+95,COMP3071 Artificial Intelligence,Fall 2026,4,"Тесты помогают проверить, насколько я понял тему."
+96,COMP3071 Artificial Intelligence,Fall 2026,5,"Honestly the teacher made me like statistics for the first time, huge thanks"
+97,COMP2041 Databases,Fall 2026,3,Хотелось бы распределить дедлайны более равномерно. Студ. билет 2024100321.
+98,MATH1010 Calculus I,Fall 2026,4,The way the professor connected each topic to industry practice was excellent.
+99,COMP3071 Artificial Intelligence,Fall 2026,5,Course notes are detailed and easy to understand.
+100,ENGL1001 Academic English,Fall 2026,3,Часть литературы только на английском языке.
+101,COMP3071 Artificial Intelligence,Fall 2026,4,"Отличная подача материала, всё логично и по порядку."
+102,MATH1010 Calculus I,Fall 2026,3,"Lectures were average, some parts clear and some less so."
+103,COMP2041 Databases,Spring 2026,5,Записи лекций в Moodle очень помогли перед экзаменом.
+104,ENGL1001 Academic English,Spring 2026,1,Got 40% on the essay and zero comments explaining why
+105,COMP2041 Databases,Spring 2026,2,Дарсҳо бисёр вақт бе огоҳӣ бекор карда мешуданд.
+106,MATH1010 Calculus I,Spring 2026,4,Хорошо бы в начале занятия делать краткое повторение. Мой номер +992 93 555 12 34.
+107,COMP3071 Artificial Intelligence,Fall 2026,2,Wi-Fi kept disconnecting so we could not access Moodle in class.
+108,ENGL1001 Academic English,Fall 2026,3,"Преподаватель в основном читает со слайдов, но программу проходит."
+109,COMP2041 Databases,Fall 2026,5,"Машқ ҳамон қадар аст, ки лозим аст. Рақами ман +992 90 123 45 67."
+110,ENGL1001 Academic English,Fall 2026,5,"Good room, good sound system, easy to hear from the back. Contact me at a.karimova@student.example.edu if needed."
+111,MATH1010 Calculus I,Spring 2026,4,"Курс тяжёлый, но для этого уровня это ожидаемо."
+112,COMP2041 Databases,Fall 2026,5,"The Moodle page was super organised, everything in one place Call me on +992 93 555 12 34."
+113,COMP2041 Databases,Fall 2026,3,About two assignments per month
+114,MATH1010 Calculus I,Spring 2026,2,"Grading was inconsistent, my friend got more marks for the same answer."
+115,COMP3071 Artificial Intelligence,Fall 2026,3,The instructor speaks fast; it would help to slow down a little.
+116,ENGL1001 Academic English,Fall 2026,4,Конспектҳо муфассал ва фаҳмо мебошанд. Рақами ман +992 90 123 45 67.
+117,MATH1010 Calculus I,Fall 2026,4,Дастурҳои қадам ба қадам барои корҳои лабораторӣ аъло буданд.
+118,ENGL1001 Academic English,Spring 2026,4,"I really enjoyed the teacher's real-life examples, they made the theory click."
+119,ENGL1001 Academic English,Fall 2026,4,The amount of practice was just right to learn the skills.
+120,COMP3071 Artificial Intelligence,Fall 2026,5,"Баҳоҳоро зуд, дар давоми як ҳафта мегузоранд."
+121,COMP2041 Databases,Spring 2026,4,The quizzes were a good way to check my understanding.
+122,ENGL1001 Academic English,Fall 2026,3,Шояд соли оянда проекторро иваз кардан лозим бошад. Рақами ман +992 90 123 45 67.
+123,COMP3071 Artificial Intelligence,Fall 2026,3,"Муаллим тез гап мезанад, беҳтар мебуд каме оҳистатар."
+124,COMP3071 Artificial Intelligence,Spring 2026,1,"Три больших задания в одну неделю, это нереально."
+125,COMP2041 Databases,Fall 2026,2,The rubric was never explained so I did not know what was expected.
+126,COMP3071 Artificial Intelligence,Spring 2026,3,"The notes are long, I usually read them before the test. Contact me at a.karimova@student.example.edu if needed."
+127,MATH1010 Calculus I,Fall 2026,2,"Конспект умуман нест, ҳама чизро худамон ҷустуҷӯ мекунем."
+128,MATH1010 Calculus I,Spring 2026,4,Было бы удобно получать слайды в PDF. Пишите на r.saidov@student.example.edu.
+129,MATH1010 Calculus I,Spring 2026,2,В аудитории не работает проектор уже месяц
+130,COMP3071 Artificial Intelligence,Fall 2026,2,"Слишком быстрый темп, ничего не успеваю понять."
+131,COMP3071 Artificial Intelligence,Spring 2026,2,Муаллим Раҳимзода шитоб мекунад ва ба саволҳои донишҷӯён ҷавоб намедиҳад.
+132,ENGL1001 Academic English,Fall 2026,4,"Баъзе ҳафтаҳо серкор буданд, баъзеашон не."
+133,ENGL1001 Academic English,Spring 2026,4,Меъёрҳои баҳогузорӣ дар ҳафтаи сеюм гузошта шуданд.
+134,COMP3071 Artificial Intelligence,Fall 2026,5,"Садо дар синфхона хуб аст, аз қатори охир ҳам шунида мешавад."
+135,COMP2041 Databases,Fall 2026,4,The amount of practice was just right to learn the skills.
+136,COMP3071 Artificial Intelligence,Fall 2026,4,The worked examples in the handouts helped me a lot.
+137,COMP2041 Databases,Spring 2026,2,Дарсҳо бисёр вақт бе огоҳӣ бекор карда мешуданд.
+138,ENGL1001 Academic English,Fall 2026,3,Каждую неделю домашнее задание и один групповой проект.
+139,COMP3071 Artificial Intelligence,Spring 2026,5,I got detailed feedback on my assignment which helped me improve.
+140,COMP2041 Databases,Fall 2026,5,"Преподаватель видит, кто отстаёт, и помогает индивидуально."
+141,COMP3071 Artificial Intelligence,Fall 2026,2,"Дар имтиҳон саволҳо аз мавзӯъҳое буданд, ки мо нагузашта будем."
+142,MATH1010 Calculus I,Spring 2026,5,Методички с пошаговыми инструкциями к лабораторным просто супер.
+143,COMP2041 Databases,Spring 2026,5,"Best teacher I had this year, very approachable during office hours."
+144,COMP3071 Artificial Intelligence,Fall 2026,1,The workload is unrealistic for a 6-credit course.
+145,COMP2041 Databases,Fall 2026,2,The lecturer rushed through the material and ignored our questions.
+146,COMP2041 Databases,Fall 2026,1,Имтиҳони мобайнӣ хеле душвор буд ва вақт нарасид.
+147,COMP3071 Artificial Intelligence,Fall 2026,5,"Honestly the teacher made me like statistics for the first time, huge thanks"
+148,COMP2041 Databases,Spring 2026,2,Половина ссылок в Moodle не работает.
+149,MATH1010 Calculus I,Fall 2026,4,Спасибо преподавателю за подробные объяснения на консультациях.
+150,ENGL1001 Academic English,Fall 2026,2,О контрольной сообщили всего за два дня.
+151,COMP2041 Databases,Fall 2026,2,Лектор Петров опаздывает на каждое занятие и уходит раньше
+152,COMP2041 Databases,Fall 2026,3,There are weekly homework tasks and one group project.
+153,ENGL1001 Academic English,Spring 2026,4,Мӯҳлатҳо хуб банақша гирифта шуда буданд.
+154,ENGL1001 Academic English,Spring 2026,4,"Ҳамаи маводҳо пешакӣ гузошта мешаванд, ин хеле қулай аст."
+155,COMP3071 Artificial Intelligence,Spring 2026,5,I appreciated that the final exam was not the only thing that mattered.
+156,ENGL1001 Academic English,Spring 2026,5,"Нравится, что итоговая оценка складывается из нескольких частей."
+157,COMP3071 Artificial Intelligence,Spring 2026,2,The handouts had many mistakes and contradicted the lectures.
+158,COMP3071 Artificial Intelligence,Fall 2026,3,We were in the old building this term
+159,MATH1010 Calculus I,Spring 2026,1,Half of the lab computers did not turn on. My student ID is 2023104587.
+160,ENGL1001 Academic English,Spring 2026,4,Course notes are detailed and easy to understand.
+161,MATH1010 Calculus I,Fall 2026,2,Wi-Fi kept disconnecting so we could not access Moodle in class.
+162,COMP3071 Artificial Intelligence,Spring 2026,4,The textbook chapters matched the lectures perfectly.
+163,COMP2041 Databases,Fall 2026,5,"Лекции интересные, преподаватель приводит много примеров из жизни."
+164,MATH1010 Calculus I,Fall 2026,5,Записи лекций в Moodle очень помогли перед экзаменом.
+165,ENGL1001 Academic English,Fall 2026,5,Dr. Nazarov explains difficult concepts in a very clear and patient way. My student ID is 2023104587.
+166,MATH1010 Calculus I,Spring 2026,5,Методички с пошаговыми инструкциями к лабораторным просто супер.
+167,COMP3071 Artificial Intelligence,Fall 2026,5,"Лекции интересные, преподаватель приводит много примеров из жизни."
+168,ENGL1001 Academic English,Spring 2026,3,Шояд соли оянда проекторро иваз кардан лозим бошад.
+169,COMP2041 Databases,Fall 2026,5,"Reasonable amount of work, I never felt overwhelmed. Contact me at a.karimova@student.example.edu if needed."
+170,COMP2041 Databases,Spring 2026,3,The exam was a mix of multiple choice and written questions.
+171,COMP2041 Databases,Spring 2026,2,"Лекции скучные, он просто читает слайды."
+172,MATH1010 Calculus I,Fall 2026,1,"The building is noisy, construction during lectures was terrible."
+173,MATH1010 Calculus I,Fall 2026,5,"Ба кори ман шарҳи муфассал доданд, ин барои ислоҳи хатоҳо кӯмак кард."
+174,MATH1010 Calculus I,Spring 2026,2,Поставили неуд без объяснения причин
+175,COMP2041 Databases,Spring 2026,5,Тестҳо барои санҷидани фаҳмиши ман хубанд.
+176,COMP2041 Databases,Fall 2026,5,The worked examples in the handouts helped me a lot.
+177,COMP3071 Artificial Intelligence,Fall 2026,4,"Все материалы выкладываются заранее, это очень удобно."
+178,COMP2041 Databases,Fall 2026,4,The project was spread across the semester so there was no last-minute panic.
+179,COMP2041 Databases,Spring 2026,2,"Ҳар рӯз супориш медиҳанд, ба фанҳои дигар вақт намемонад."
+180,MATH1010 Calculus I,Fall 2026,5,Преподаватель объясняет сложные темы очень понятно и терпеливо.
+181,ENGL1001 Academic English,Fall 2026,5,"Дарсҳо шавқоваранд, муаллим мисолҳои зиёди ҳаётӣ меорад."
+182,COMP3071 Artificial Intelligence,Fall 2026,5,"Ҳамаи маводҳо пешакӣ гузошта мешаванд, ин хеле қулай аст."
+183,ENGL1001 Academic English,Fall 2026,5,"Задания посильные, сроки адекватные"
+184,ENGL1001 Academic English,Spring 2026,5,"В классе есть кондиционер, долгие занятия проходят комфортно."
+185,MATH1010 Calculus I,Spring 2026,3,"The professor's style is traditional, mostly theory on the board."
+186,ENGL1001 Academic English,Spring 2026,3,В компьютерном классе около тридцати компьютеров.
+187,MATH1010 Calculus I,Fall 2026,3,Lectures moved to a bigger hall in the second half.
+188,ENGL1001 Academic English,Spring 2026,4,"Lectures were average, some parts clear and some less so."
+189,COMP3071 Artificial Intelligence,Spring 2026,4,"Lectures were engaging and well organised, I never felt lost. Contact me at a.karimova@student.example.edu if needed."
+190,MATH1010 Calculus I,Fall 2026,1,"Оценивание несправедливое, за одинаковые ответы разные баллы."
+191,MATH1010 Calculus I,Fall 2026,2,"Videos had terrible sound quality, I couldn't hear anything."
+192,MATH1010 Calculus I,Fall 2026,2,Got 40% on the essay and zero comments explaining why
+193,COMP2041 Databases,Spring 2026,1,"He never explains why, just writes formulas on the board and leaves"
+194,ENGL1001 Academic English,Fall 2026,4,The final exam is open book
+195,COMP3071 Artificial Intelligence,Fall 2026,1,В аудитории не работает проектор уже месяц
+196,ENGL1001 Academic English,Fall 2026,5,The project was spread across the semester so there was no last-minute panic.
+197,COMP2041 Databases,Fall 2026,1,"We had tasks every single day, no time for other subjects."
+198,MATH1010 Calculus I,Spring 2026,2,The group project took more time than all my other courses combined.
+199,ENGL1001 Academic English,Spring 2026,5,Конспектҳо муфассал ва фаҳмо мебошанд.
+200,ENGL1001 Academic English,Spring 2026,5,"Lectures were engaging and well organised, I never felt lost."
+201,MATH1010 Calculus I,Spring 2026,4,"Стиль преподавания традиционный, в основном теория."
+202,MATH1010 Calculus I,Fall 2026,4,Можно ли добавить ещё один пробный тест перед промежуточным?
+203,COMP3071 Artificial Intelligence,Fall 2026,2,"We had tasks every single day, no time for other subjects."
+204,ENGL1001 Academic English,Fall 2026,3,Assessment is mostly individual with one group project.
+205,COMP3071 Artificial Intelligence,Fall 2026,5,"Экзамен честный, всё было по пройденному материалу"
+206,ENGL1001 Academic English,Spring 2026,4,"Lectures were engaging and well organised, I never felt lost."
+207,MATH1010 Calculus I,Spring 2026,5,"I really enjoyed the teacher's real-life examples, they made the theory click. My student ID is 2023104587."
+208,COMP3071 Artificial Intelligence,Fall 2026,1,"Far too much homework, I was working every weekend."
+209,COMP3071 Artificial Intelligence,Spring 2026,2,"The building is noisy, construction during lectures was terrible."
+210,COMP3071 Artificial Intelligence,Spring 2026,3,The grading rubric was shared in week three.
+211,COMP2041 Databases,Fall 2026,4,"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам"
+212,MATH1010 Calculus I,Fall 2026,2,Нагрузка совершенно не соответствует количеству кредитов.
+213,COMP3071 Artificial Intelligence,Spring 2026,5,Wi-Fi в библиотеке в этом семестре быстрый и стабильный.
+214,COMP2041 Databases,Spring 2026,1,"Teaching quality was poor, I learned more from YouTube than from class."
+215,ENGL1001 Academic English,Spring 2026,5,"Получил подробный отзыв на работу, это помогло исправить ошибки. Студ. билет 2024100321."
+216,ENGL1001 Academic English,Fall 2026,4,Примеры с решениями в раздаточных материалах очень полезны.
+217,COMP2041 Databases,Fall 2026,3,"Маводҳо бад нестанд, вале мисолҳо метавонистанд зиёдтар бошанд."
+218,COMP2041 Databases,Spring 2026,5,Deadlines were well planned and did not clash with other modules.
+219,ENGL1001 Academic English,Spring 2026,5,"Преподаватель видит, кто отстаёт, и помогает индивидуально."
+220,COMP2041 Databases,Fall 2026,2,"В презентациях одни картинки без объяснений, по ним ничего не понять"
+221,COMP3071 Artificial Intelligence,Fall 2026,3,There are weekly homework tasks and one group project.
+222,COMP3071 Artificial Intelligence,Spring 2026,4,The worked examples in the handouts helped me a lot.
+223,MATH1010 Calculus I,Fall 2026,4,"Лектор умеет заинтересовать, на занятиях никогда не скучно."
+224,ENGL1001 Academic English,Fall 2026,5,Deadlines were well planned and did not clash with other modules. Call me on +992 93 555 12 34.
+225,COMP2041 Databases,Fall 2026,3,The course takes about six hours per week outside class.
+226,MATH1010 Calculus I,Spring 2026,3,Could the lecturer give a short recap at the start of each class?
+227,COMP2041 Databases,Spring 2026,4,I liked that the homework built up gradually.
+228,COMP2041 Databases,Spring 2026,3,There are weekly homework tasks and one group project.
+229,COMP3071 Artificial Intelligence,Spring 2026,2,Deadlines kept changing and the work piled up at the end.
+230,ENGL1001 Academic English,Fall 2026,4,Please spread the deadlines a bit more evenly next year.
+231,MATH1010 Calculus I,Fall 2026,2,На письма преподаватель не отвечает неделями. Мой номер +992 93 555 12 34.
+232,MATH1010 Calculus I,Fall 2026,2,"Садои видеоҳо хеле бад аст, ҳеҷ чиз шунида намешавад."
+233,COMP2041 Databases,Fall 2026,3,Каждую неделю домашнее задание и один групповой проект.
+234,COMP2041 Databases,Fall 2026,4,"Marks were returned quickly, within a week."
+235,MATH1010 Calculus I,Spring 2026,2,Проектор дар синфхона як моҳ боз кор намекунад
+236,MATH1010 Calculus I,Fall 2026,5,"Объём работы разумный, перегрузки не было."
+237,MATH1010 Calculus I,Fall 2026,5,The amount of practice was just right to learn the skills.
+238,COMP3071 Artificial Intelligence,Spring 2026,2,Лектор Петров опаздывает на каждое занятие и уходит раньше Студ. билет 2024100321.
+239,COMP2041 Databases,Fall 2026,4,Weekly tasks were small enough to finish on time.
+240,COMP3071 Artificial Intelligence,Spring 2026,5,Конспектҳо муфассал ва фаҳмо мебошанд.
+241,MATH1010 Calculus I,Fall 2026,4,"Маводҳо бад нестанд, вале мисолҳо метавонистанд зиёдтар бошанд."
+242,ENGL1001 Academic English,Fall 2026,3,Критерии оценивания выложили на третьей неделе.
+243,COMP3071 Artificial Intelligence,Fall 2026,3,Classes were held in room 305 on the third floor.
+244,COMP2041 Databases,Fall 2026,3,The course uses the standard textbook from the library.
+245,COMP3071 Artificial Intelligence,Fall 2026,3,Экзамен состоит из тестовой и письменной части.
+246,COMP3071 Artificial Intelligence,Fall 2026,4,"Имтиҳон одилона буд, ҳама саволҳо аз мавзӯъҳои гузашта буданд"
+247,ENGL1001 Academic English,Fall 2026,4,"I really enjoyed the teacher's real-life examples, they made the theory click."
+248,MATH1010 Calculus I,Spring 2026,2,"Feedback was just a number, no comments on what was wrong."
+249,MATH1010 Calculus I,Fall 2026,5,The tutor gave helpful individual explanations when I struggled with recursion.
+250,MATH1010 Calculus I,Spring 2026,5,I liked that the homework built up gradually.
+251,MATH1010 Calculus I,Spring 2026,5,"Лучший преподаватель на факультете, объясняет так, что понятно даже мне"
+252,COMP2041 Databases,Fall 2026,3,"Преподаватель нормальный, но иногда отвлекается от темы"
+253,COMP3071 Artificial Intelligence,Fall 2026,4,"Преподаватель видит, кто отстаёт, и помогает индивидуально."
+254,COMP2041 Databases,Fall 2026,4,"Задания требуют усилий, но времени на них достаточно."
+255,ENGL1001 Academic English,Spring 2026,4,Slides are uploaded on Moodle each week. Call me on +992 93 555 12 34.
+256,COMP3071 Artificial Intelligence,Spring 2026,2,Дар бораи санҷиш танҳо ду рӯз пеш хабар доданд.
+257,COMP3071 Artificial Intelligence,Spring 2026,4,Учебник полностью соответствует лекциям.
+258,MATH1010 Calculus I,Fall 2026,5,The way the professor connected each topic to industry practice was excellent.
+259,ENGL1001 Academic English,Spring 2026,5,"Беҳтарин омӯзгори ин сол, дарсҳояш ҳеҷ гоҳ дилгиркунанда нестанд."
+260,COMP3071 Artificial Intelligence,Fall 2026,2,Deadlines kept changing and the work piled up at the end.
+261,ENGL1001 Academic English,Fall 2026,5,Мӯҳлатҳо хуб банақша гирифта шуда буданд.
+262,MATH1010 Calculus I,Fall 2026,1,Half of the lab computers did not turn on.
+263,COMP2041 Databases,Spring 2026,4,I liked the quiet study rooms near the lecture hall.
+264,COMP3071 Artificial Intelligence,Fall 2026,5,"Лекции интересные, преподаватель приводит много примеров из жизни."
+265,COMP2041 Databases,Fall 2026,3,"Учебник на английском, есть русский перевод в библиотеке"
+266,ENGL1001 Academic English,Spring 2026,3,The course takes about six hours per week outside class.
+267,COMP2041 Databases,Spring 2026,4,The worked examples in the handouts helped me a lot.
+268,COMP3071 Artificial Intelligence,Fall 2026,5,Примеры с решениями в раздаточных материалах очень полезны.
+269,ENGL1001 Academic English,Spring 2026,4,"Баҳогузорӣ одилона аст, меъёрҳо аз аввал фаҳмо буданд."
+270,COMP3071 Artificial Intelligence,Fall 2026,4,"Омӯзгор ҳамеша ба саволҳои мо ҷавоб медиҳад, хеле меҳрубон аст."
+271,MATH1010 Calculus I,Spring 2026,4,"Дарсҳо оддӣ буданд, мисли дигар фанҳо."
+272,COMP2041 Databases,Fall 2026,5,I liked that all materials were uploaded before each class.
+273,ENGL1001 Academic English,Fall 2026,5,"Лекции интересные, преподаватель приводит много примеров из жизни."
+274,COMP2041 Databases,Fall 2026,4,Lecture recordings on Moodle saved me before the exam.
+275,MATH1010 Calculus I,Fall 2026,2,Мӯҳлатҳо доимо иваз мешуданд ва ҳама кор дар охир ҷамъ шуд.
+276,COMP2041 Databases,Spring 2026,2,I felt the teacher was dismissive when students asked for help.
+277,ENGL1001 Academic English,Fall 2026,5,"Омӯзгор ҳамеша ба саволҳои мо ҷавоб медиҳад, хеле меҳрубон аст."
+278,ENGL1001 Academic English,Fall 2026,5,"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам"
+279,COMP2041 Databases,Fall 2026,2,"Grading was inconsistent, my friend got more marks for the same answer."
+280,COMP3071 Artificial Intelligence,Fall 2026,4,Критерии оценивания выложили на третьей неделе.
+281,MATH1010 Calculus I,Spring 2026,5,"Беҳтарин омӯзгори ин сол, дарсҳояш ҳеҷ гоҳ дилгиркунанда нестанд."
+282,MATH1010 Calculus I,Fall 2026,2,Explanations were confusing and the teacher seemed unprepared.
+283,ENGL1001 Academic English,Spring 2026,5,Учебник полностью соответствует лекциям. Студ. билет 2024100321.
+284,COMP3071 Artificial Intelligence,Fall 2026,3,The lab has about thirty computers.
+285,ENGL1001 Academic English,Spring 2026,4,The slides are well structured and great for revision.
+286,ENGL1001 Academic English,Fall 2026,2,Got 40% on the essay and zero comments explaining why
+287,COMP3071 Artificial Intelligence,Fall 2026,1,Меъёрҳои баҳогузорӣ ҳеҷ гоҳ фаҳмонда нашуданд.
+288,ENGL1001 Academic English,Fall 2026,3,"Feedback came with the marks, usually a few comments."
+289,COMP2041 Databases,Fall 2026,2,"Промежуточный экзамен слишком сложный, и времени не хватило."
+290,COMP2041 Databases,Spring 2026,4,"Вопросы на экзамене соответствовали тому, что мы решали на занятиях."
+291,COMP3071 Artificial Intelligence,Fall 2026,4,It is a heavy course but that is expected for this level.
+292,COMP3071 Artificial Intelligence,Spring 2026,3,The course uses the standard textbook from the library.
+293,COMP3071 Artificial Intelligence,Spring 2026,5,"Лучший преподаватель на факультете, объясняет так, что понятно даже мне"
+294,MATH1010 Calculus I,Spring 2026,4,"Домашние задания небольшие, всё можно сделать вовремя."
+295,ENGL1001 Academic English,Spring 2026,3,"Какие-то недели загруженные, какие-то свободные."
+296,COMP2041 Databases,Spring 2026,4,The final exam is open book
+297,COMP2041 Databases,Spring 2026,2,The slides are full of text and impossible to follow.
+298,ENGL1001 Academic English,Spring 2026,5,The way the professor connected each topic to industry practice was excellent.
+299,MATH1010 Calculus I,Spring 2026,5,Интернети Wi-Fi дар китобхона ин семестр тез ва устувор буд.
+300,MATH1010 Calculus I,Spring 2026,2,Lectures were boring; he just read the slides word for word.
+301,COMP2041 Databases,Fall 2026,3,"Преподаватель нормальный, но иногда отвлекается от темы"
+302,ENGL1001 Academic English,Fall 2026,4,I liked that all materials were uploaded before each class.
+303,MATH1010 Calculus I,Fall 2026,4,Some weeks were busy and others were quiet.
+304,COMP3071 Artificial Intelligence,Spring 2026,5,Ташаккур ба муаллим барои маслиҳатҳои муфассал баъд аз дарс.
+305,COMP2041 Databases,Fall 2026,2,"We had tasks every single day, no time for other subjects."
+306,COMP2041 Databases,Fall 2026,5,The tutor gave helpful individual explanations when I struggled with recursion.
+307,COMP3071 Artificial Intelligence,Fall 2026,3,Assessment is mostly individual with one group project.
+308,COMP2041 Databases,Fall 2026,3,Deadlines were mostly at the end of the month.
+309,COMP2041 Databases,Fall 2026,4,The teacher always answered our questions and made the lectures interesting.
+310,COMP2041 Databases,Spring 2026,1,"Very hard to follow the lectures, the pace was far too fast."
+311,ENGL1001 Academic English,Fall 2026,4,"Все материалы выкладываются заранее, это очень удобно."
+312,ENGL1001 Academic English,Spring 2026,5,Assignments took effort but the time given was realistic.
+313,COMP2041 Databases,Fall 2026,5,I appreciated that the final exam was not the only thing that mattered.
+314,COMP2041 Databases,Fall 2026,1,Mr. Saidov was rarely available and did not reply to emails. My student ID is 2023104587.
+315,ENGL1001 Academic English,Spring 2026,2,"Слишком много домашних заданий, работаю все выходные."
+316,COMP2041 Databases,Spring 2026,2,"Конспект умуман нест, ҳама чизро худамон ҷустуҷӯ мекунем."
+317,MATH1010 Calculus I,Fall 2026,3,Имтиҳон шифоҳӣ аст
+318,COMP2041 Databases,Spring 2026,4,Deadlines were well planned and did not clash with other modules.
+319,COMP3071 Artificial Intelligence,Spring 2026,1,We waited two months for our grades with no feedback at all.
+320,MATH1010 Calculus I,Spring 2026,5,"Лектор умеет заинтересовать, на занятиях никогда не скучно."
+321,COMP3071 Artificial Intelligence,Spring 2026,5,The teacher always answered our questions and made the lectures interesting.
+322,COMP3071 Artificial Intelligence,Fall 2026,2,"Feedback was just a number, no comments on what was wrong."
+323,ENGL1001 Academic English,Fall 2026,3,The instructor speaks fast; it would help to slow down a little.
+324,MATH1010 Calculus I,Fall 2026,1,"Хондании аз ҳад зиёд, ман тамоман хаста шудам."
+325,ENGL1001 Academic English,Fall 2026,5,I appreciated that the final exam was not the only thing that mattered.
+326,MATH1010 Calculus I,Fall 2026,4,Преподаватель объясняет сложные темы очень понятно и терпеливо.
+327,COMP3071 Artificial Intelligence,Spring 2026,3,Deadlines were mostly at the end of the month.
+328,ENGL1001 Academic English,Spring 2026,4,The lab hours are long but they count toward the grade.
+329,MATH1010 Calculus I,Fall 2026,5,"Слайды хорошо структурированы, по ним удобно готовиться."
+330,MATH1010 Calculus I,Fall 2026,4,"Лекции интересные, преподаватель приводит много примеров из жизни."
+331,COMP2041 Databases,Spring 2026,3,The final exam is open book
+332,COMP2041 Databases,Spring 2026,4,The worked examples in the handouts helped me a lot.
+333,COMP2041 Databases,Spring 2026,3,Часть литературы только на английском языке.
+334,ENGL1001 Academic English,Spring 2026,5,"Вопросы на экзамене соответствовали тому, что мы решали на занятиях."
+335,ENGL1001 Academic English,Spring 2026,4,Китоби дарсӣ бо забони англисӣ аст
+336,ENGL1001 Academic English,Fall 2026,5,Equipment in the electronics lab was modern and well maintained.
+337,COMP2041 Databases,Spring 2026,3,"Лекции обычные, как и в других курсах. Мой номер +992 93 555 12 34."
+338,COMP3071 Artificial Intelligence,Spring 2026,4,Методички с пошаговыми инструкциями к лабораторным просто супер.
+339,MATH1010 Calculus I,Fall 2026,4,Примеры с решениями в раздаточных материалах очень полезны.
+340,COMP3071 Artificial Intelligence,Fall 2026,4,Две лабораторные в месяц и курсовая
+341,COMP2041 Databases,Fall 2026,4,The project was spread across the semester so there was no last-minute panic.
+342,ENGL1001 Academic English,Spring 2026,4,"Лекции интересные, преподаватель приводит много примеров из жизни."
+343,COMP2041 Databases,Spring 2026,2,The textbook is too expensive and not available in the library.
+344,COMP3071 Artificial Intelligence,Spring 2026,2,Нисфи пайвандҳо дар Moodle кор намекунанд.
+345,COMP3071 Artificial Intelligence,Fall 2026,5,Записи лекций в Moodle очень помогли перед экзаменом.
+346,COMP2041 Databases,Spring 2026,1,Муаллим ҳар дарс дер меояд ва барвақт меравад
+347,ENGL1001 Academic English,Spring 2026,4,The worked examples in the handouts helped me a lot.
+348,MATH1010 Calculus I,Spring 2026,5,The lecturer explains difficult concepts in a very clear and patient way.
+349,ENGL1001 Academic English,Fall 2026,3,Слайды выкладывают в Moodle каждую неделю.
+350,MATH1010 Calculus I,Fall 2026,5,The exam questions matched what we practised in class.
+351,COMP2041 Databases,Spring 2026,5,Lab PCs are fast now that they upgraded them
+352,COMP3071 Artificial Intelligence,Spring 2026,3,Экзамен состоит из тестовой и письменной части.
+353,ENGL1001 Academic English,Fall 2026,4,"Лекции интересные, преподаватель приводит много примеров из жизни."
+354,COMP3071 Artificial Intelligence,Spring 2026,4,"Lectures were average, some parts clear and some less so."
+355,COMP3071 Artificial Intelligence,Spring 2026,4,Lab PCs are fast now that they upgraded them
+356,MATH1010 Calculus I,Spring 2026,2,Дар бораи санҷиш танҳо ду рӯз пеш хабар доданд.
+357,ENGL1001 Academic English,Fall 2026,5,"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам"
+358,ENGL1001 Academic English,Spring 2026,4,"Лучший преподаватель на факультете, объясняет так, что понятно даже мне"
+359,COMP2041 Databases,Spring 2026,1,"Преподаватель грубо реагирует, когда просишь объяснить ещё раз."
+360,MATH1010 Calculus I,Spring 2026,5,The quizzes were a good way to check my understanding.
+361,MATH1010 Calculus I,Spring 2026,4,Сабтҳои лексияҳо дар Moodle пеш аз имтиҳон хеле кӯмак карданд.
+362,ENGL1001 Academic English,Fall 2026,5,I liked that the homework built up gradually.
+363,COMP2041 Databases,Fall 2026,3,Имтиҳони ниҳоӣ 60 фоизи баҳоро ташкил медиҳад.
+364,ENGL1001 Academic English,Spring 2026,5,"Слайдҳо хуб сохта шудаанд, барои тайёрӣ ба имтиҳон қулайанд."
+365,MATH1010 Calculus I,Fall 2026,5,"Лектор умеет заинтересовать, на занятиях никогда не скучно."
+366,MATH1010 Calculus I,Spring 2026,3,"Было два теста, промежуточный и итоговый экзамен."
+367,COMP3071 Artificial Intelligence,Spring 2026,1,"I was exhausted, the amount of reading was way too much."
+368,MATH1010 Calculus I,Fall 2026,1,"Три больших задания в одну неделю, это нереально."
+369,COMP3071 Artificial Intelligence,Fall 2026,4,"Manageable course, I could also keep my part-time job"
+370,MATH1010 Calculus I,Spring 2026,5,Муаллим мавзӯъҳои мураккабро хеле фаҳмо ва бо сабр мефаҳмонад.
+371,COMP3071 Artificial Intelligence,Fall 2026,4,"Преподаватель видит, кто отстаёт, и помогает индивидуально."
+372,ENGL1001 Academic English,Spring 2026,1,Муаллим шитоб мекунад ва ба саволҳои донишҷӯён ҷавоб намедиҳад.
+373,COMP2041 Databases,Fall 2026,3,"Lectures were average, some parts clear and some less so."
+374,MATH1010 Calculus I,Fall 2026,2,"Три больших задания в одну неделю, это нереально."
+375,ENGL1001 Academic English,Spring 2026,4,The worked examples in the handouts helped me a lot.
+376,ENGL1001 Academic English,Fall 2026,4,"Лекции обычные, как и в других курсах."
+377,COMP2041 Databases,Fall 2026,4,Deadlines were mostly at the end of the month.
+378,ENGL1001 Academic English,Spring 2026,4,The project was spread across the semester so there was no last-minute panic.
+379,COMP2041 Databases,Spring 2026,4,Хотелось бы распределить дедлайны более равномерно.
+380,MATH1010 Calculus I,Fall 2026,4,"Учебник на английском, есть русский перевод в библиотеке"
+381,COMP3071 Artificial Intelligence,Spring 2026,5,"Нравится, что итоговая оценка складывается из нескольких частей."
+382,COMP2041 Databases,Fall 2026,4,Wi-Fi работает в одних аудиториях и не работает в других.
+383,ENGL1001 Academic English,Fall 2026,5,The amount of practice was just right to learn the skills.
+384,MATH1010 Calculus I,Fall 2026,2,Нисфи компютерҳои синфхона фурӯзон намешаванд.
+385,COMP2041 Databases,Fall 2026,4,"Синфхонаи нави компютерӣ аъло аст, ҳамаи компютерҳо кор мекунанд."
+386,MATH1010 Calculus I,Spring 2026,2,"No power sockets for laptops, my battery died every lecture."
+387,COMP2041 Databases,Spring 2026,3,"Конспекты длинные, читаю их перед контрольной."
+388,COMP2041 Databases,Fall 2026,2,"Баллы снимают непонятно за что, никто не объясняет."
+389,COMP2041 Databases,Fall 2026,4,I attended only half the lectures so I can't judge the teaching fully.
+390,MATH1010 Calculus I,Fall 2026,4,Используется стандартный учебник из библиотеки.
+391,ENGL1001 Academic English,Spring 2026,5,"Нравится, что итоговая оценка складывается из нескольких частей."
+392,COMP2041 Databases,Fall 2026,3,Please spread the deadlines a bit more evenly next year.
+393,COMP3071 Artificial Intelligence,Spring 2026,1,The tutor kept cancelling classes without notice.
+394,MATH1010 Calculus I,Fall 2026,4,"Стиль преподавания традиционный, в основном теория."
+395,COMP3071 Artificial Intelligence,Spring 2026,2,"Videos had terrible sound quality, I couldn't hear anything."
+396,MATH1010 Calculus I,Spring 2026,5,Дастурҳои қадам ба қадам барои корҳои лабораторӣ аъло буданд.
+397,MATH1010 Calculus I,Fall 2026,3,I attended only half the lectures so I can't judge the teaching fully.
+398,COMP3071 Artificial Intelligence,Fall 2026,3,Было бы удобно получать слайды в PDF.
+399,COMP3071 Artificial Intelligence,Spring 2026,4,Видео с разбором задач просто спасение
+400,ENGL1001 Academic English,Fall 2026,5,The extra reading list and practice notebooks were really useful.
+401,ENGL1001 Academic English,Fall 2026,2,"The building is noisy, construction during lectures was terrible. Call me on +992 93 555 12 34."
+402,COMP3071 Artificial Intelligence,Fall 2026,4,Конспектҳо муфассал ва фаҳмо мебошанд.
+403,COMP2041 Databases,Fall 2026,1,The midterm was unreasonably hard and too long for the time given.
+404,ENGL1001 Academic English,Fall 2026,5,"Нравится, что итоговая оценка складывается из нескольких частей."
+405,MATH1010 Calculus I,Spring 2026,4,The tutor gave helpful individual explanations when I struggled with recursion.
+406,COMP3071 Artificial Intelligence,Spring 2026,5,Тестҳо барои санҷидани фаҳмиши ман хубанд.
+407,ENGL1001 Academic English,Fall 2026,5,The quizzes were a good way to check my understanding.
+408,ENGL1001 Academic English,Spring 2026,4,"Машқ ҳамон қадар аст, ки лозим аст."
+409,COMP3071 Artificial Intelligence,Fall 2026,1,Преподаватель торопится и не отвечает на вопросы студентов.
+410,COMP3071 Artificial Intelligence,Spring 2026,5,The mock exam helped me prepare well for the final.
+411,ENGL1001 Academic English,Fall 2026,5,"Все материалы выкладываются заранее, это очень удобно."
+412,COMP2041 Databases,Fall 2026,2,"Лекции скучные, он просто читает слайды."
+413,ENGL1001 Academic English,Spring 2026,3,"Я посещал не все занятия, поэтому сложно оценить преподавание."
+414,COMP3071 Artificial Intelligence,Fall 2026,4,Handouts covered the basics; more examples would be nice.
+415,ENGL1001 Academic English,Fall 2026,4,"Тарзи баёни мавзӯъ аъло аст, ҳама чиз мантиқӣ ва пай дар пай."
+416,MATH1010 Calculus I,Spring 2026,5,"Лучший преподаватель на факультете, объясняет так, что понятно даже мне"
+417,COMP3071 Artificial Intelligence,Fall 2026,3,The lecturer mostly read from the slides but covered the syllabus.
+418,COMP3071 Artificial Intelligence,Spring 2026,4,The teacher always answered our questions and made the lectures interesting.
+419,COMP2041 Databases,Fall 2026,4,"Ман ба ҳамаи дарсҳо наомадам, барои ҳамин баҳо додан душвор аст."
+420,COMP2041 Databases,Fall 2026,4,"Практики ровно столько, сколько нужно."
