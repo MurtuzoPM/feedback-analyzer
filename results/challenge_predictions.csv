@@ -1,0 +1,19 @@
+text,language,sentiment,topic,difficulty,sentiment_final,topic_final,sentiment_hybrid,sentiment_transformer
+"Oh great, another lecture where he reads the slides for two hours. Truly inspiring.",en,negative,teaching,sarcasm,positive,teaching,positive,positive
+"I just love having three deadlines on the same day, who needs sleep anyway?",en,negative,workload,sarcasm,positive,workload,positive,positive
+"Отличный Wi-Fi, особенно в те редкие дни, когда он вообще работает.",ru,negative,facilities,sarcasm,neutral,facilities,positive,positive
+"Спасибо за оценки через два месяца, очень оперативно.",ru,negative,assessment,sarcasm,positive,assessment,positive,positive
+"Синфхонаи мо хеле гарм аст, агар куртаи зимистона пӯшӣ.",tg,negative,facilities,sarcasm,positive,facilities,neutral,neutral
+Муаллим хеле дақиқ аст: ҳамеша дақиқ бист дақиқа дер меояд.,tg,negative,teaching,sarcasm,negative,teaching,negative,neutral
+The slides are clear but they are always uploaded late.,en,neutral,materials,mixed,neutral,materials,neutral,negative
+"Grading is fair, although feedback takes far too long.",en,neutral,assessment,mixed,negative,assessment,negative,positive
+"Преподаватель знающий, но объясняет слишком быстро.",ru,neutral,teaching,mixed,negative,teaching,negative,positive
+"Заданий много, но они действительно полезные.",ru,neutral,workload,mixed,neutral,workload,neutral,positive
+"Муаллим фанро хуб медонад, аммо хеле тез мефаҳмонад.",tg,neutral,teaching,mixed,positive,teaching,positive,neutral
+"Китоби дарсӣ хуб аст, вале нархаш гарон аст.",tg,neutral,materials,mixed,neutral,workload,neutral,neutral
+"The homework is too much, каждый день новые задания.",mixed,negative,workload,code-switching,negative,workload,negative,negative
+"Лекции очень интересные, the teacher really knows the subject.",mixed,positive,teaching,code-switching,positive,teaching,positive,positive
+"Wi-Fi дар синфхона кор намекунад, we cannot open Moodle in class.",mixed,negative,facilities,code-switching,negative,facilities,negative,negative
+"Слайды очень понятные, really helpful for the exam.",mixed,positive,materials,code-switching,positive,materials,positive,positive
+"Имтиҳон хеле душвор буд, the questions were not from the lectures.",mixed,negative,assessment,code-switching,negative,assessment,negative,neutral
+"The new lab is great, компьютеры очень быстрые.",mixed,positive,facilities,code-switching,positive,facilities,positive,positive

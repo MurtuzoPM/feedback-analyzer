@@ -1,7 +1,12 @@
 {
   "data": {
     "labelled": 321,
-    "heldout": 45
+    "heldout": 45,
+    "challenge": 18,
+    "public_train": 894,
+    "public_test": 211,
+    "public_test_topic": 151,
+    "public_test_topic_long": 111
   },
   "language_detection_accuracy": 0.997,
   "sentiment_classical_cv": {
@@ -45,6 +50,18 @@
         "n": 15,
         "accuracy": 0.667,
         "macro_f1": 0.645
+      }
+    }
+  },
+  "sentiment_classical_public": {
+    "n": 211,
+    "accuracy": 0.583,
+    "macro_f1": 0.452,
+    "by_language": {
+      "en": {
+        "n": 211,
+        "accuracy": 0.583,
+        "macro_f1": 0.452
       }
     }
   },
@@ -114,6 +131,86 @@
       }
     }
   },
+  "sentiment_majority_baseline_public": {
+    "n": 211,
+    "accuracy": 0.673,
+    "macro_f1": 0.268,
+    "by_language": {
+      "en": {
+        "n": 211,
+        "accuracy": 0.673,
+        "macro_f1": 0.268
+      }
+    }
+  },
+  "sentiment_publiconly_heldout": {
+    "n": 45,
+    "accuracy": 0.6,
+    "macro_f1": 0.596,
+    "by_language": {
+      "en": {
+        "n": 15,
+        "accuracy": 0.667,
+        "macro_f1": 0.672
+      },
+      "ru": {
+        "n": 15,
+        "accuracy": 0.667,
+        "macro_f1": 0.63
+      },
+      "tg": {
+        "n": 15,
+        "accuracy": 0.467,
+        "macro_f1": 0.46
+      }
+    }
+  },
+  "sentiment_publiconly_public": {
+    "n": 211,
+    "accuracy": 0.806,
+    "macro_f1": 0.72,
+    "by_language": {
+      "en": {
+        "n": 211,
+        "accuracy": 0.806,
+        "macro_f1": 0.72
+      }
+    }
+  },
+  "sentiment_final_heldout": {
+    "n": 45,
+    "accuracy": 0.756,
+    "macro_f1": 0.752,
+    "by_language": {
+      "en": {
+        "n": 15,
+        "accuracy": 0.733,
+        "macro_f1": 0.739
+      },
+      "ru": {
+        "n": 15,
+        "accuracy": 0.933,
+        "macro_f1": 0.933
+      },
+      "tg": {
+        "n": 15,
+        "accuracy": 0.6,
+        "macro_f1": 0.552
+      }
+    }
+  },
+  "sentiment_final_public": {
+    "n": 211,
+    "accuracy": 0.787,
+    "macro_f1": 0.689,
+    "by_language": {
+      "en": {
+        "n": 211,
+        "accuracy": 0.787,
+        "macro_f1": 0.689
+      }
+    }
+  },
   "topic_classical_cv": {
     "n": 321,
     "accuracy": 0.794,
@@ -158,6 +255,30 @@
       }
     }
   },
+  "topic_classical_public": {
+    "n": 151,
+    "accuracy": 0.338,
+    "macro_f1": 0.317,
+    "by_language": {
+      "en": {
+        "n": 151,
+        "accuracy": 0.338,
+        "macro_f1": 0.317
+      }
+    }
+  },
+  "topic_classical_public_long": {
+    "n": 111,
+    "accuracy": 0.378,
+    "macro_f1": 0.349,
+    "by_language": {
+      "en": {
+        "n": 111,
+        "accuracy": 0.378,
+        "macro_f1": 0.349
+      }
+    }
+  },
   "topic_majority_baseline_heldout": {
     "n": 45,
     "accuracy": 0.2,
@@ -177,6 +298,125 @@
         "n": 15,
         "accuracy": 0.2,
         "macro_f1": 0.067
+      }
+    }
+  },
+  "topic_majority_baseline_public": {
+    "n": 151,
+    "accuracy": 0.205,
+    "macro_f1": 0.085,
+    "by_language": {
+      "en": {
+        "n": 151,
+        "accuracy": 0.205,
+        "macro_f1": 0.085
+      }
+    }
+  },
+  "topic_publiconly_heldout": {
+    "n": 45,
+    "accuracy": 0.267,
+    "macro_f1": 0.191,
+    "by_language": {
+      "en": {
+        "n": 15,
+        "accuracy": 0.4,
+        "macro_f1": 0.328
+      },
+      "ru": {
+        "n": 15,
+        "accuracy": 0.2,
+        "macro_f1": 0.067
+      },
+      "tg": {
+        "n": 15,
+        "accuracy": 0.2,
+        "macro_f1": 0.067
+      }
+    }
+  },
+  "topic_publiconly_public": {
+    "n": 151,
+    "accuracy": 0.742,
+    "macro_f1": 0.741,
+    "by_language": {
+      "en": {
+        "n": 151,
+        "accuracy": 0.742,
+        "macro_f1": 0.741
+      }
+    }
+  },
+  "topic_final_heldout": {
+    "n": 45,
+    "accuracy": 0.822,
+    "macro_f1": 0.822,
+    "by_language": {
+      "en": {
+        "n": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.806
+      },
+      "ru": {
+        "n": 15,
+        "accuracy": 0.733,
+        "macro_f1": 0.724
+      },
+      "tg": {
+        "n": 15,
+        "accuracy": 0.933,
+        "macro_f1": 0.931
+      }
+    }
+  },
+  "topic_final_public": {
+    "n": 151,
+    "accuracy": 0.728,
+    "macro_f1": 0.585,
+    "by_language": {
+      "en": {
+        "n": 151,
+        "accuracy": 0.728,
+        "macro_f1": 0.585
+      }
+    }
+  },
+  "topic_final_public_long": {
+    "n": 111,
+    "accuracy": 0.856,
+    "macro_f1": 0.85,
+    "by_language": {
+      "en": {
+        "n": 111,
+        "accuracy": 0.856,
+        "macro_f1": 0.85
+      }
+    }
+  },
+  "challenge_final": {
+    "code-switching": 1.0,
+    "mixed": 0.5,
+    "sarcasm": 0.167
+  },
+  "sentiment_transformer_labelled": {
+    "n": 321,
+    "accuracy": 0.632,
+    "macro_f1": 0.636,
+    "by_language": {
+      "en": {
+        "n": 120,
+        "accuracy": 0.808,
+        "macro_f1": 0.811
+      },
+      "ru": {
+        "n": 105,
+        "accuracy": 0.733,
+        "macro_f1": 0.738
+      },
+      "tg": {
+        "n": 96,
+        "accuracy": 0.302,
+        "macro_f1": 0.156
       }
     }
   },
@@ -202,47 +442,15 @@
       }
     }
   },
-  "topic_zeroshot_heldout": {
-    "n": 45,
-    "accuracy": 0.756,
-    "macro_f1": 0.755,
+  "sentiment_transformer_public": {
+    "n": 211,
+    "accuracy": 0.687,
+    "macro_f1": 0.499,
     "by_language": {
       "en": {
-        "n": 15,
-        "accuracy": 0.667,
-        "macro_f1": 0.661
-      },
-      "ru": {
-        "n": 15,
-        "accuracy": 0.8,
-        "macro_f1": 0.796
-      },
-      "tg": {
-        "n": 15,
-        "accuracy": 0.8,
-        "macro_f1": 0.806
-      }
-    }
-  },
-  "sentiment_transformer_labelled": {
-    "n": 321,
-    "accuracy": 0.632,
-    "macro_f1": 0.636,
-    "by_language": {
-      "en": {
-        "n": 120,
-        "accuracy": 0.808,
-        "macro_f1": 0.811
-      },
-      "ru": {
-        "n": 105,
-        "accuracy": 0.733,
-        "macro_f1": 0.738
-      },
-      "tg": {
-        "n": 96,
-        "accuracy": 0.302,
-        "macro_f1": 0.156
+        "n": 211,
+        "accuracy": 0.687,
+        "macro_f1": 0.499
       }
     }
   },
@@ -268,15 +476,61 @@
       }
     }
   },
-  "sentiment_hybrid_heldout": {
+  "topic_zeroshot_heldout": {
     "n": 45,
-    "accuracy": 0.8,
-    "macro_f1": 0.801,
+    "accuracy": 0.756,
+    "macro_f1": 0.755,
     "by_language": {
       "en": {
         "n": 15,
-        "accuracy": 0.867,
-        "macro_f1": 0.861
+        "accuracy": 0.667,
+        "macro_f1": 0.661
+      },
+      "ru": {
+        "n": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.796
+      },
+      "tg": {
+        "n": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.806
+      }
+    }
+  },
+  "topic_zeroshot_public": {
+    "n": 151,
+    "accuracy": 0.397,
+    "macro_f1": 0.289,
+    "by_language": {
+      "en": {
+        "n": 151,
+        "accuracy": 0.397,
+        "macro_f1": 0.289
+      }
+    }
+  },
+  "topic_zeroshot_public_long": {
+    "n": 111,
+    "accuracy": 0.468,
+    "macro_f1": 0.334,
+    "by_language": {
+      "en": {
+        "n": 111,
+        "accuracy": 0.468,
+        "macro_f1": 0.334
+      }
+    }
+  },
+  "sentiment_hybrid_heldout": {
+    "n": 45,
+    "accuracy": 0.756,
+    "macro_f1": 0.747,
+    "by_language": {
+      "en": {
+        "n": 15,
+        "accuracy": 0.8,
+        "macro_f1": 0.803
       },
       "ru": {
         "n": 15,
@@ -285,9 +539,31 @@
       },
       "tg": {
         "n": 15,
-        "accuracy": 0.667,
-        "macro_f1": 0.651
+        "accuracy": 0.6,
+        "macro_f1": 0.552
       }
     }
+  },
+  "sentiment_hybrid_public": {
+    "n": 211,
+    "accuracy": 0.791,
+    "macro_f1": 0.666,
+    "by_language": {
+      "en": {
+        "n": 211,
+        "accuracy": 0.791,
+        "macro_f1": 0.666
+      }
+    }
+  },
+  "challenge_transformer": {
+    "code-switching": 0.833,
+    "mixed": 0.333,
+    "sarcasm": 0.0
+  },
+  "challenge_hybrid": {
+    "code-switching": 1.0,
+    "mixed": 0.5,
+    "sarcasm": 0.167
   }
 }

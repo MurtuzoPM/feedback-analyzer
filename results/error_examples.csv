@@ -1,0 +1,65 @@
+source,language,difficulty,text,true,predicted
+held-out,en,,"Manageable course, I could also keep my part-time job",positive,neutral
+held-out,en,,I slept 4 hours a night during project weeks because of this module,negative,neutral
+held-out,en,,The final exam is open book,neutral,positive
+held-out,en,,"Room 210 has no ventilation, people were falling asleep",negative,neutral
+held-out,ru,,"Наконец-то поменяли старые компьютеры, работать стало приятно",positive,neutral
+held-out,tg,,"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам",positive,neutral
+held-out,tg,,Видеоҳои ҳалли масъалаҳо хеле фоиданок буданд,positive,negative
+held-out,tg,,"Супоришҳо осон нестанд, вале мӯҳлатҳо мувофиқанд",positive,neutral
+held-out,tg,,Аз сабаби ин фан тамоми ҳафта хоб накардам,negative,positive
+held-out,tg,,Баҳои паст гузоштанд ва сабабашро нагуфтанд,negative,neutral
+held-out,tg,,"Компютерҳои кӯҳнаро иваз карданд, ҳоло кор кардан осон аст",positive,negative
+challenge,en,sarcasm,"Oh great, another lecture where he reads the slides for two hours. Truly inspiring.",negative,positive
+challenge,en,sarcasm,"I just love having three deadlines on the same day, who needs sleep anyway?",negative,positive
+challenge,ru,sarcasm,"Отличный Wi-Fi, особенно в те редкие дни, когда он вообще работает.",negative,neutral
+challenge,ru,sarcasm,"Спасибо за оценки через два месяца, очень оперативно.",negative,positive
+challenge,tg,sarcasm,"Синфхонаи мо хеле гарм аст, агар куртаи зимистона пӯшӣ.",negative,positive
+challenge,en,mixed,"Grading is fair, although feedback takes far too long.",neutral,negative
+challenge,ru,mixed,"Преподаватель знающий, но объясняет слишком быстро.",neutral,negative
+challenge,tg,mixed,"Муаллим фанро хуб медонад, аммо хеле тез мефаҳмонад.",neutral,positive
+public test,en,,"Talk about punctuality, it's really good but the lecture delivery is somehow not appreciated because every teacher has different style of teaching, so lack of knowledge in terms of subject is there and interaction is also kind of boring. A teacher should be entertaining as well but they are really not. All they want us to be studios and disciplined which is really not the thinking of every student.",neutral,negative
+public test,en,,"University is very good at delivering proper lectures,also the interaction with students is descent. Sometimes the teachers lack in terms of punctuality but overall university is giving a good input.",positive,neutral
+public test,en,,Punctuality is good. Most of the teachers are not interacting with students .,neutral,negative
+public test,en,,"Discipline, punctuality , lecture delivery all are good but hv to do some work for quality of lecture",positive,neutral
+public test,en,,Some of the teachers are not well experienced but they are interactive and helpful and punctual.,positive,neutral
+public test,en,,teaching delivery is good .but it is better to reduce there speed of lecture delivery to understand the student better,neutral,positive
+public test,en,,"excellent, but reduse the speed of teaching ,up to understand the students",neutral,positive
+public test,en,,"Content of course is perfectly in line with the teaching philosophy that is being perpetuated here i.e cramming,rote learning.",negative,positive
+public test,en,,Content of the courses is good but some courses need improvement. Course material is not upto the mark.,negative,neutral
+public test,en,,Easily available course material with sufficient knowledge gaining,positive,neutral
+public test,en,,"The materials or links provided for study purpose is good, clarity in depth of courses but again it differs from teacher to teacher.",positive,neutral
+public test,en,,subjects are appropriate but much depth is required as syllabus includes only basics not the details,neutral,negative
+public test,en,,not too bad,positive,negative
+public test,en,,not too bad,positive,negative
+public test,en,,depth of course is less on the other hand knowledge and material is good,neutral,positive
+public test,en,,course contents are very much relevant to our courses,positive,negative
+public test,en,,"good it was knowledgeable,depth of the course is good,there is but proper course materials in only for some subjects",positive,neutral
+public test,en,,when compared to other universities we need better material and exposure.,negative,positive
+public test,en,,Some subjects are good and predictable.Remaining courses are not satisfactory,neutral,negative
+public test,en,,depth of course was good ....providing a basic knowledge not so deep in subjects....at least they should provide deep knowledge and syllabus in core subjects...,neutral,negative
+public test,en,,LESS TIME FOR STUDY ...LESS TIME FOR PAPER ATTEMTING...LESS TIME FOR EVERY THING ....LESS KNOWLEGE.....LESS DEPTH OF COURSE .....BUT PROPER COURSE MATERIAL ACCORDING TO EXAM,negative,neutral
+public test,en,,"Exam pattern is up to the mark and the Cgpa depends on the various marks distributions like ca, mte etc which is very nice as compare to other institutions. Paper checking does not depend on length of ques but on the material which is the best part of it.",positive,neutral
+public test,en,,"Exam pattern and how it is conducted is really seems to be good but it's my first year and when I went to scrutiny for the first time it was not as per my expectations. Teachers have marked the answers as per their choice, they must look for the content rather than the length of answers. So poor paper checking is there.",neutral,negative
+public test,en,,too much examinations,neutral,negative
+public test,en,,examination including exam pattern is good in some ways.MCQs shouls given to students for the preparation of exams.,positive,neutral
+public test,en,,exam pattern is good and good paper checking but paper checking can be improved,positive,neutral
+public test,en,,The examination pattern is good. More of logic based and subjective questions to be asked which is based upon conceptual learning. Paper checking must be done in a more lucid manner because many doubts arise with the checking of OMR sheet.,neutral,positive
+public test,en,,I don't like the -ve marking system. appart from that everything is great,neutral,positive
+public test,en,,"Returning the question paper after the exams to be expected,because to clear and clarify the doubts regarding particular subjects",negative,positive
+public test,en,,Lab work is properly covered in the labs by the faculty and evaluations help to learn more practical knowledge in depth.,positive,negative
+public test,en,,it is difficult to understand experiment in 1 hour,negative,neutral
+public test,en,,very bad,positive,negative
+public test,en,,library is awesome and rich,positive,neutral
+public test,en,,duration of issuing books from library should be changed from 1week to 2 week that would be great.,negative,neutral
+public test,en,,Almost each and every books is there.But the time limit for keeping book is too much shorted.,neutral,negative
+public test,en,,uncertain,neutral,positive
+public test,en,,VERY NICE....BUT BOOKS ARE NOT AVAILABE EVERY TIME,neutral,negative
+public test,en,,THEY IS NO PROBLEM WITH THEM,negative,neutral
+public test,en,,Extra curricular activities also help students to divert their mind from their study for some time. University plays an important role in this task.,positive,negative
+public test,en,,No views,neutral,negative
+public test,en,,they are good but they should give exposure to more students and not the same.,neutral,negative
+public test,en,,too many activities are conducted and student get ample amount of opportunities to participate,positive,negative
+public test,en,,hahahah,neutral,positive
+public test,en,,some of the universities not conducted any extracurricular activities but in our university doing these it is good for our feature,positive,neutral
+public test,en,,They are sportive,positive,negative

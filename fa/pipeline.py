@@ -23,7 +23,7 @@ def prepare(raw: pd.DataFrame, text_col: str, course_col: str | None = None, sem
     anon = cleaned.map(lambda t: anonymise(t, extra_names))
     df["comment"] = [a[0] for a in anon]
     df["pii_removed"] = [a[1] for a in anon]
-    df = df[df["comment"].str.split().str.len() >= 2].copy()
+    df = df[df["comment"].str.split().str.len() >= 1].copy()  # keep one-word answers such as "good"
     df["language"] = df["comment"].map(detect_language)
     return df.reset_index(drop=True)
 

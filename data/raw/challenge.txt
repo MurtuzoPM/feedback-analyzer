@@ -1,0 +1,21 @@
+# Challenge set: deliberately hard comments, NEVER used for training.
+# Format: language|sentiment|topic|difficulty|text
+# Mixed comments are labelled neutral (one positive and one negative part).
+en|negative|teaching|sarcasm|Oh great, another lecture where he reads the slides for two hours. Truly inspiring.
+en|negative|workload|sarcasm|I just love having three deadlines on the same day, who needs sleep anyway?
+ru|negative|facilities|sarcasm|Отличный Wi-Fi, особенно в те редкие дни, когда он вообще работает.
+ru|negative|assessment|sarcasm|Спасибо за оценки через два месяца, очень оперативно.
+tg|negative|facilities|sarcasm|Синфхонаи мо хеле гарм аст, агар куртаи зимистона пӯшӣ.
+tg|negative|teaching|sarcasm|Муаллим хеле дақиқ аст: ҳамеша дақиқ бист дақиқа дер меояд.
+en|neutral|materials|mixed|The slides are clear but they are always uploaded late.
+en|neutral|assessment|mixed|Grading is fair, although feedback takes far too long.
+ru|neutral|teaching|mixed|Преподаватель знающий, но объясняет слишком быстро.
+ru|neutral|workload|mixed|Заданий много, но они действительно полезные.
+tg|neutral|teaching|mixed|Муаллим фанро хуб медонад, аммо хеле тез мефаҳмонад.
+tg|neutral|materials|mixed|Китоби дарсӣ хуб аст, вале нархаш гарон аст.
+mixed|negative|workload|code-switching|The homework is too much, каждый день новые задания.
+mixed|positive|teaching|code-switching|Лекции очень интересные, the teacher really knows the subject.
+mixed|negative|facilities|code-switching|Wi-Fi дар синфхона кор намекунад, we cannot open Moodle in class.
+mixed|positive|materials|code-switching|Слайды очень понятные, really helpful for the exam.
+mixed|negative|assessment|code-switching|Имтиҳон хеле душвор буд, the questions were not from the lectures.
+mixed|positive|facilities|code-switching|The new lab is great, компьютеры очень быстрые.

@@ -12,6 +12,7 @@ classical models selected (they are instant). Transformer models are slow on a l
 | 4 | Click **Download PDF report** | "Department heads get a short PDF report." |
 | 5 | **Try a comment** → type live, e.g. `Синфхона хеле хунук аст ва проектор кор намекунад.` ("The classroom is very cold and the projector doesn't work.") | "Tajik is detected, the comment is negative, the topic is facilities, and this table shows which words caused it. A recommendation rule fires for the projector." |
 | 6 | Type `Dr. Karimov is great, email me at a@b.com` | "Names and e-mails are removed before anything is analysed." |
-| 7 | **Model evaluation** tab | "We tested on comments the model never saw, and report each language separately." |
+| 7 | Sidebar → **Real public dataset (English)** | "The same dashboard on real data: 1,105 comments from 185 students at a university in India." |
+| 8 | **Model evaluation** tab | "We tested on comments the model never saw, including real feedback, and report each language separately. Here are the mistakes it still makes." |
 
 **Backup:** if the laptop or the network fails, use the screenshots in `docs/screenshots/` (also on slides 9 and 10).

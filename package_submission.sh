@@ -10,7 +10,7 @@ NAME="${GROUP}_COMP3071_A3"
 mkdir -p "$STAGE/$NAME"
 
 rsync -a "$HERE/" "$STAGE/$NAME/FeedbackAnalyzer/" \
-  --exclude .venv --exclude __pycache__ --exclude .pytest_cache --exclude 'results/transformer_cache.npz' \
+  --exclude .venv --exclude __pycache__ --exclude .pytest_cache --exclude 'results/tf_cache_*.npz' \
   --exclude 'docs/*.js' --exclude 'docs/~$*'
 cp "$HERE/docs/Feedback_Analyzer_Report.docx" "$STAGE/$NAME/"
 cp "$HERE/docs/Feedback_Analyzer_Presentation.pptx" "$STAGE/$NAME/"

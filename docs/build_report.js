@@ -12,7 +12,7 @@ const M = JSON.parse(fs.readFileSync(path.join(ROOT, "results", "metrics.json"),
 const OUT = path.join(ROOT, "docs", "Feedback_Analyzer_Report.docx");
 const FONT = "Calibri";
 const INK = "1D2B36", TEAL = "16404F", MUTED = "5B6B78", HEAD_FILL = "E4EEF2";
-const f2 = (x) => (x == null ? "–" : x.toFixed(2));
+const f2 = (x) => (x == null ? "–" : (Math.round(x * 100 + 1e-9) / 100).toFixed(2));
 const g = (k) => M[k] || null;
 
 // ------------------------------------------------------------------ helpers
@@ -65,102 +65,116 @@ function table(widths, header, rows, fontSize = 18) {
 }
 
 // ------------------------------------------------------------------ numbers
-const sc = g("sentiment_classical_heldout"), so = g("sentiment_tfidf_only_heldout"), st = g("sentiment_transformer_heldout"),
-  sh = g("sentiment_hybrid_heldout"), sb = g("sentiment_majority_baseline_heldout"), scv = g("sentiment_classical_cv"),
-  socv = g("sentiment_tfidf_only_cv"), stl = g("sentiment_transformer_labelled");
-const tc = g("topic_classical_heldout"), tz = g("topic_zeroshot_heldout"), tb = g("topic_majority_baseline_heldout"),
-  tcv = g("topic_classical_cv"), tzl = g("topic_zeroshot_labelled");
-const lang = (r, l) => (r && r.by_language[l] ? f2(r.by_language[l].macro_f1) : "–");
-const row = (name, cv, held) => [name, cv ? f2(cv.macro_f1) : "–", held ? f2(held.accuracy) : "–", held ? f2(held.macro_f1) : "–", lang(held, "en"), lang(held, "ru"), lang(held, "tg")];
+const F = (k, lang) => { const r = g(k); if (!r) return "–"; return lang ? (r.by_language[lang] ? f2(r.by_language[lang].macro_f1) : "–") : f2(r.macro_f1); };
+const ch = (k) => { const c = g(k); return c ? ["sarcasm", "mixed", "code-switching"].map((d) => `${Math.round(c[d] * 6)}/6`).join(" · ") : "–"; };
+const D = M.data;
 
-const resultRows = [
-  row("Sentiment: majority-class baseline", null, sb),
-  row("Sentiment: TF-IDF + LR (no lexicon)", socv, so),
-  row("Sentiment: TF-IDF + lexicon + LR (default)", scv, sc),
-  ...(st ? [row("Sentiment: XLM-RoBERTa, pre-trained", stl, st)] : []),
-  ...(sh ? [row("Sentiment: hybrid (LR + XLM-R)", null, sh)] : []),
-  row("Topic: majority-class baseline", null, tb),
-  row("Topic: TF-IDF + LR (default)", tcv, tc),
-  ...(tz ? [row("Topic: zero-shot mDeBERTa", tzl, tz)] : []),
+// Results table: one row per model; columns = held-out (all/tg), real public test, challenge set.
+const resRows = [
+  ["Sentiment", "Majority-class baseline", F("sentiment_majority_baseline_heldout"), F("sentiment_majority_baseline_heldout", "tg"), F("sentiment_majority_baseline_public"), "–"],
+  ["Sentiment", "Ours only: TF-IDF + LR", F("sentiment_tfidf_only_heldout"), F("sentiment_tfidf_only_heldout", "tg"), "–", "–"],
+  ["Sentiment", "Ours only: + lexicon", F("sentiment_classical_heldout"), F("sentiment_classical_heldout", "tg"), F("sentiment_classical_public"), "–"],
+  ["Sentiment", "Public data only", F("sentiment_publiconly_heldout"), F("sentiment_publiconly_heldout", "tg"), F("sentiment_publiconly_public"), "–"],
+  ["Sentiment", "FINAL: ours + public", F("sentiment_final_heldout"), F("sentiment_final_heldout", "tg"), F("sentiment_final_public"), ch("challenge_final")],
+  ["Sentiment", "XLM-RoBERTa (pre-trained)", F("sentiment_transformer_heldout"), F("sentiment_transformer_heldout", "tg"), F("sentiment_transformer_public"), ch("challenge_transformer")],
+  ["Sentiment", "Hybrid: final + XLM-R", F("sentiment_hybrid_heldout"), F("sentiment_hybrid_heldout", "tg"), F("sentiment_hybrid_public"), ch("challenge_hybrid")],
+  ["Topic", "Majority-class baseline", F("topic_majority_baseline_heldout"), F("topic_majority_baseline_heldout", "tg"), F("topic_majority_baseline_public"), ""],
+  ["Topic", "Ours only: TF-IDF + LR", F("topic_classical_heldout"), F("topic_classical_heldout", "tg"), F("topic_classical_public"), ""],
+  ["Topic", "Public data only", F("topic_publiconly_heldout"), F("topic_publiconly_heldout", "tg"), F("topic_publiconly_public"), ""],
+  ["Topic", "FINAL: ours + public", F("topic_final_heldout"), F("topic_final_heldout", "tg"), F("topic_final_public"), ""],
+  ["Topic", "Zero-shot mDeBERTa", F("topic_zeroshot_heldout"), F("topic_zeroshot_heldout", "tg"), F("topic_zeroshot_public"), ""],
 ];
 
-// Findings written from the numbers, so the text always matches the table.
-const best = [["our classical model", sc], ["XLM-RoBERTa", st], ["the hybrid", sh]].filter((x) => x[1]).sort((a, b) => b[1].macro_f1 - a[1].macro_f1)[0];
-const findings = [
-  `**The lexicon matters most for sentiment.** With only ${M.data.labelled} training comments, TF-IDF alone reached ${f2(so.macro_f1)} macro-F1 on the held-out set (${f2(socv.macro_f1)} in cross-validation). Adding the lexicon features raised this to ${f2(sc.macro_f1)} (${f2(scv.macro_f1)} in cross-validation). The cross-validation figure is optimistic, because we wrote the lexicon after reading the training comments; the held-out figure is the fairer estimate.`,
-  st ? `**Pre-trained transformer.** XLM-RoBERTa needs no training. It scored ${f2(st.macro_f1)} on the held-out set and ${f2(stl.macro_f1)} on the ${M.data.labelled} labelled comments, with Tajik at ${lang(st, "tg")} versus ${lang(st, "en")} for English. ${best ? `Overall, ${best[0]} was best on the held-out set (${f2(best[1].macro_f1)}).` : ""}` : null,
-  tz ? `**Topics: trained beats zero-shot.** Our classifier reached ${f2(tc.macro_f1)} macro-F1 on held-out comments (${f2(tcv.macro_f1)} in cross-validation). The zero-shot model, which used no labels at all, reached ${f2(tz.macro_f1)} (${f2(tzl.macro_f1)} on the labelled set). Zero-shot is still useful when a department wants new topics, because it needs no new labels.` : `**Topics.** Our classifier reached ${f2(tc.macro_f1)} macro-F1 on held-out comments (${f2(tcv.macro_f1)} in cross-validation), similar for all three languages.`,
-  `**Other components.** Rule-based language detection was ${(M.language_detection_accuracy * 100).toFixed(1)}% accurate on all ${M.data.labelled + M.data.heldout} comments. In the demo survey, predicted sentiment agrees with the students' own numeric ratings: positive comments come with high ratings and negative ones with low ratings. The held-out set has only 15 comments per language, so differences of about 0.1 between models are within noise. A known weakness: a comment that mixes praise and complaint ("explains well, but the classroom is cold") gets a single, often over-confident label.`,
-].filter(Boolean);
+const errRows = [
+  ["Oh great, another lecture where he reads the slides for two hours. Truly inspiring.", "neg → pos", "Sarcasm: only positive words (\"great\", \"inspiring\")"],
+  ["Grading is fair, although feedback takes far too long.", "neu → neg", "Mixed: one label cannot hold praise and complaint"],
+  ["Аз сабаби ин фан тамоми ҳафта хоб накардам. (\"I didn't sleep all week because of this course.\")", "neg → pos", "Implicit complaint, no negative word in the lexicon"],
+  ["not too bad", "pos → neg", "Negation of a negative word (\"not … bad\")"],
+  ["too many activities are conducted and student get ample amount of opportunities", "pos → neg", "\"too many\" usually signals a complaint"],
+  ["very bad", "pos → neg", "Label noise: the public dataset labels this positive"],
+];
 
 // ------------------------------------------------------------------ document
 const shots = path.join(ROOT, "docs", "screenshots");
+const res = path.join(ROOT, "results");
+function twoImages(a, b, widthPx) {
+  const mk = (file) => { const buf = fs.readFileSync(file); const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    return new ImageRun({ type: "png", data: buf, transformation: { width: widthPx, height: Math.round(widthPx * h / w) },
+      altText: { title: path.basename(file), description: path.basename(file), name: path.basename(file) } }); };
+  return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 0 }, children: [mk(a), new TextRun("   "), mk(b)] });
+}
+
 const children = [
   new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 40 }, children: [new TextRun({ text: "Feedback Analyzer", bold: true, size: 44, color: TEAL, font: "Cambria" })] }),
   new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "AI analysis of multilingual student course feedback: final project report", size: 24, color: INK })] }),
-  new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "COMP3071 Artificial Intelligence · Assignment: AI Application Group Project · 13 December 2026", size: 19, color: MUTED })] }),
+  new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "COMP3071 Artificial Intelligence · Assignment 2: AI Application Group Project · 13 December 2026", size: 19, color: MUTED })] }),
   new Paragraph({ spacing: { after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "C9D3D8", space: 6 } },
     children: [new TextRun({ text: "Feedback Analyzer Group · Members: Murtuzo Mamadziyoev, Zulhija Zavurbekova, Omina Aynulloeva, Fariza Mavlododova", size: 19, color: MUTED })] }),
 
   H1("1. Problem background and objectives"),
-  P("At the end of every semester, universities ask students to fill in course and teacher feedback surveys. Numeric ratings are easy to average, but the written comments are rarely read in full. There are often hundreds per course, in English, Russian or Tajik. As a result, the most useful information is lost: what students liked, what confused them and what should change. Staff do not get clear, timely feedback to improve their teaching."),
-  P("Our objectives, set in the project proposal, were to build a working application that:"),
-  bullet("detects the **sentiment** (positive, neutral, negative) of each comment in all three languages;"),
-  bullet("classifies comments into **topics**: teaching quality, course materials, workload, assessment and facilities;"),
-  bullet("**summarises** each course's feedback with its main strengths and problems;"),
-  bullet("**recommends** concrete improvements based on the most frequent complaints;"),
-  bullet("shows everything in a **dashboard** that a lecturer or department head can understand in a few minutes, with a downloadable PDF report."),
+  P("At the end of every semester, universities ask students for course feedback. Numeric ratings are easy to average, but the written comments, often hundreds per course in English, Russian or Tajik, are rarely read in full. What students liked, what confused them and what should change is lost. Our objectives were to: detect the **sentiment** of each comment; classify its **topic** (teaching, materials, workload, assessment, facilities); **summarise** each course; **recommend** concrete improvements from the most frequent complaints; and present everything in a **dashboard** with a downloadable PDF report."),
+  P("**What is new.** Feedback analysis tools already exist, but they usually assume English and a single model. Our application (1) handles three languages, including low-resource Tajik; (2) systematically compares classical machine learning with pre-trained transformers, **per language** and on **real** feedback; and (3) computes all statistics and recommendations with our own algorithms. An LLM is optional and is used only to word the findings."),
 
   H1("2. AI methods, models and APIs"),
-  P("The system combines classical, knowledge-based AI with modern machine learning (learning objective 5). Table 1 lists the intelligent behaviours. All of them are implemented and work in the prototype."),
-  table([2050, 5150, 1826], ["Behaviour", "Method", "Type"], [
-    ["Sentiment analysis", "TF-IDF word (1–2-gram) and character (2–5-gram) features, plus a hand-built multilingual sentiment lexicon (positive, negative and suggestion stems), fed to logistic regression. Alternatives: pre-trained XLM-RoBERTa (cardiffnlp/twitter-xlm-roberta-base-sentiment) or a hybrid that averages both models' probabilities.", "ML + knowledge"],
-    ["Topic classification", "TF-IDF + logistic regression trained on our labels, compared with zero-shot classification by a multilingual NLI transformer (MoritzLaurer/mDeBERTa-v3-base-mnli-xnli).", "ML / deep learning"],
-    ["Summarisation", "Extractive: a TF-IDF centroid picks the most representative comment of each topic, and a template generates the text. Optional LLM (OpenAI or Anthropic API): writes a grounded summary from the statistics, rule output and quoted comment ids.", "NLP / generative AI"],
-    ["Recommendation", "Expert system of 25 rules in three languages. A rule fires on negative comments; priority = mentions × (0.5 + negative share). Each recommendation keeps its evidence comment ids.", "Rule-based AI"],
-    ["Automation and privacy", "Rule-based language detection (Tajik-only letters ғ ӣ қ ӯ ҳ ҷ and function words) and anonymisation (regular expressions for e-mails, phones and IDs; names after titles such as Dr., преподаватель, муаллим).", "Rule-based AI"],
-  ]),
-  caption("Table 1. Intelligent behaviours and the AI technique behind each."),
-  P("Character n-grams were chosen because Russian and Tajik are highly inflected: *намекунад*, *намедиҳад* and *кор намекунанд* share the negative prefix *на-*. The classical models also give an **explanation** for every prediction: the words with the largest coefficient × TF-IDF contribution are shown in the dashboard. Predictions with confidence below 0.5 (sentiment) or 0.4 (topic) are flagged for human review."),
+  table([1900, 5476, 1650], ["Behaviour", "Method (our implementation unless stated)", "Type"], [
+    ["Sentiment", "TF-IDF word (1–2-gram) + character (2–5-gram) features, plus counts from our multilingual sentiment lexicon, then logistic regression (scikit-learn). Optional: pre-trained XLM-RoBERTa, or a hybrid averaging both models' probabilities.", "ML + knowledge"],
+    ["Topic", "TF-IDF + logistic regression, compared with zero-shot classification by the multilingual NLI model mDeBERTa-v3-base-mnli-xnli.", "ML / deep learning"],
+    ["Summarisation", "Our code computes sentiment distributions and topic frequencies, and picks representative quotes (closest to the TF-IDF centroid). A template writes the summary. Optional LLM (OpenAI or Anthropic) rewrites only these computed facts and must cite comment ids.", "NLP / generative"],
+    ["Recommendation", "Our expert system: 25 multilingual rules. A rule fires on negative comments of its topic; priority = mentions × (0.5 + negative share); each action keeps its evidence comment ids.", "Rule-based AI"],
+    ["Privacy, language", "Rules: language detection (Tajik-only letters ғ ӣ қ ӯ ҳ ҷ, function words) and anonymisation (e-mails, phones, IDs, names after titles), applied before any model or API.", "Rule-based AI"],
+  ], 17),
+  caption("Table 1. Intelligent behaviours and techniques."),
+  P("**Model choice.** We use *cardiffnlp/twitter-xlm-roberta-base-sentiment* (Barbieri et al., 2022) because it is multilingual, already fine-tuned for the same three sentiment classes, and small enough for a laptop CPU. Russian and Tajik are not among its fine-tuning languages, so we expected weaker results and measured each language separately. For zero-shot topics we chose *mDeBERTa-v3-base-mnli-xnli* (Laurer et al., 2024), a compact multilingual NLI model. Character n-grams suit Russian and Tajik morphology (*намекунад*, *намедиҳад* share the negative prefix *на-*). Every classical prediction shows the words that drove it, and low-confidence predictions are flagged for human review."),
 
   H1("3. System design and architecture"),
-  P("The application is a Python pipeline with a Streamlit front end (Figure 1). Anonymisation runs before any model or external API sees the text. The main code is in the fa/ package (preprocess, lexicon, models, recommend, summarize, pipeline, report_pdf). Separate scripts build the data, train and evaluate the models, and 10 automated pytest tests cover language detection, anonymisation, the full pipeline, the PDF report, the recommendation rules and a mocked LLM call."),
-  image(path.join(ROOT, "docs", "architecture.png"), 560),
-  caption("Figure 1. System architecture. Green: classical / rule-based AI; blue: machine learning; grey: input and output."),
-  P("The dashboard has six tabs. **Overview** shows key figures and charts by topic, course, semester and language. **Course report** shows the summary, prioritised recommendations with their evidence comments, and PDF and CSV downloads. **Comments** is a searchable table with confidences and review flags. **Try a comment** shows live analysis with probabilities and word-level explanations. **Model evaluation** and **Responsible AI** complete the set. Users can upload their own CSV or Excel survey export and map its columns."),
-  image(path.join(shots, "01_overview.png"), 560),
+  image(path.join(ROOT, "docs", "architecture.png"), 520),
+  caption("Figure 1. Pipeline. Green: classical / rule-based AI; blue: machine learning; grey: input and output."),
+  P("The Python code is organised in the fa/ package (preprocess, lexicon, models, recommend, summarize, pipeline, report_pdf, public_data). Scripts build the data, train the models and run the evaluation, and 11 automated tests check each component. The Streamlit dashboard (Figure 2) has six tabs: Overview, Course report (summary, prioritised recommendations with evidence, PDF and CSV export), Comments, Try a comment (live analysis with explanations), Model evaluation and Responsible AI. Users can upload any CSV or Excel survey export, or open the built-in demo survey or the real public dataset."),
+  image(path.join(shots, "01_overview.png"), 500),
   caption("Figure 2. Overview tab on the demo survey (420 responses, 4 courses, 2 semesters)."),
-  image(path.join(shots, "02b_course_report_evidence.png"), 560),
-  caption("Figure 3. Course report: generated summary (left) and a recommendation with its evidence comments (right)."),
 
   H1("4. Data, evaluation and results"),
-  P(`**Data.** We wrote and labelled ${M.data.labelled} realistic comments: 120 English, 105 Russian and 96 Tajik, balanced over the 5 topics and 3 sentiments. No real student data was used. To avoid testing on sentences similar to the training data, we wrote a separate **held-out set of ${M.data.heldout} comments** (15 per language) in a more informal style, and never used it for training or for building the lexicon. The demo survey (420 responses) is sampled from both sets, with course-specific patterns and fake personal data that the anonymiser removes.`),
-  P("**Protocol.** Classical models: 5-fold stratified cross-validation (CV) on the labelled set, then training on all labelled data and testing on the held-out set. Pre-trained transformers need no training, so they are tested on both sets. We report accuracy and macro-F1 (the average F1 of all classes), overall and per language."),
-  table([3200, 900, 1000, 1000, 976, 976, 974], ["Model", "CV F1", "Held-out acc.", "Held-out F1", "F1 en", "F1 ru", "F1 tg"], resultRows, 17),
-  caption("Table 2. Results (macro-F1 unless stated). For pre-trained transformers, the CV column shows the score on the labelled set."),
-  ...findings.map((t) => P(t)),
+  table([2300, 4926, 1800], ["Data set", "Content and origin", "Use"], [
+    [`Our labelled set (${D.labelled})`, "Synthetic comments in en/ru/tg, balanced over 5 topics × 3 sentiments. Drafted with the help of an AI assistant (Claude) from typical student concerns, then reviewed by the team; Tajik checked by native speakers.", "training, 5-fold CV"],
+    [`Held-out set (${D.heldout})`, "Synthetic, 15 per language, written separately in an informal style.", "test only"],
+    [`Real public dataset (${D.public_train + D.public_test})`, "Kaggle student feedback from a university in North India: 185 students × 6 questions, English, human labels -1/0/1. Questions mapped to our topics where possible (lab work and extracurricular: sentiment only).", `train ${D.public_train} / test ${D.public_test}`],
+    [`Challenge set (${D.challenge})`, "6 sarcastic, 6 mixed-sentiment and 6 code-switched comments.", "test only"],
+  ], 17),
+  caption("Table 2. Data. No real feedback from our own university was used (that would need institutional permission)."),
+  P("**Limitations of the data.** Synthetic comments are cleaner and more balanced than real ones, and many Russian and Tajik comments are close translations, so scores on them are optimistic. The public data is English-only, 73% positive, half its answers are 1–3 words, and its topic label is the survey question rather than the comment's content. The public data is split 70/30 so that identical answers (for example \"good\") never appear in both parts. No test set is ever used for training."),
+  table([1150, 2900, 1200, 1050, 1250, 1476], ["Task", "Model", "Held-out F1", "F1 Tajik", "Real public F1", "Challenge: sarc. · mixed · code"], resRows, 16),
+  caption("Table 3. Macro-F1 on data never used for training. The FINAL model is the one the app uses."),
+  twoImages(path.join(res, "cm_sentiment_final_public.png"), path.join(res, "cm_sentiment_final_heldout.png"), 245),
+  caption("Figure 3. Confusion matrices of the final sentiment model: real public test (left), multilingual held-out set (right)."),
+  bullet(`**Synthetic data alone does not generalise.** Trained only on our comments, sentiment reached ${F("sentiment_classical_heldout")} on the held-out set but just ${F("sentiment_classical_public")} on real feedback. Adding the public training data raised this to **${F("sentiment_final_public")}** without lowering the held-out score (${F("sentiment_final_heldout")}). Public data alone fails on Russian and Tajik (held-out ${F("sentiment_publiconly_heldout")}), so both sources are needed. Tajik moved from ${F("sentiment_classical_heldout", "tg")} to ${F("sentiment_final_heldout", "tg")}: one or two of 15 comments, within noise.`),
+  bullet(`**Expert knowledge helps.** Our multilingual lexicon raised held-out sentiment from ${F("sentiment_tfidf_only_heldout")} to ${F("sentiment_classical_heldout")}.`),
+  bullet(`**Pre-trained is not automatically multilingual.** XLM-RoBERTa scored ${F("sentiment_transformer_heldout", "en")} on English and ${F("sentiment_transformer_heldout", "ru")} on Russian, but **${F("sentiment_transformer_heldout", "tg")} on Tajik**, which is no better than guessing. It also had difficulty with the real data (${F("sentiment_transformer_public")}).`),
+  bullet(`**Topics: training beats zero-shot.** The final topic model reached ${F("topic_final_heldout")} on held-out and ${F("topic_final_public")} on the real data (${F("topic_final_public_long")} on answers of 4 or more words), against ${F("topic_zeroshot_public")} for zero-shot. One-word answers such as \"good\" carry no topic information. Language detection was ${(M.language_detection_accuracy * 100).toFixed(1)}% accurate.`),
+  table([4600, 1000, 3426], ["Misclassified comment (final model)", "True → pred.", "Why it is hard"], errRows, 16),
+  caption("Table 4. Examples of incorrect classifications (full list: results/error_examples.csv)."),
+  P(`**Why some comments are hard.** Sarcasm uses positive words to criticise, and every model failed on almost all sarcastic comments (Table 3). Mixed comments contain both praise and a complaint, but our scheme allows only one label. In the public data, \"neutral\" usually means mixed, and it is the most confused class (Figure 3). Code-switched comments worked well (${ch("challenge_final").split(" · ")[2]}), because character n-grams and the lexicon cover both languages. Remaining errors come from implicit complaints, negation, and some noisy human labels. The test sets are small, so differences of about 0.05 are not meaningful.`),
 
   H1("5. Ethical considerations"),
-  bullet("**Privacy:** anonymisation runs first, so an external LLM never receives names, e-mails, phone numbers or student IDs. With the LLM switched off, all processing stays on the local computer."),
-  bullet("**Fairness and bias:** accuracy is reported per language. Tajik is a low-resource language for pre-trained models, so results for Tajik and mixed-language text are less reliable, and the dashboard says so. Survey respondents are self-selected, and sarcasm or polite criticism can be misread."),
-  bullet("**Transparency and human oversight:** every summary and recommendation links to its comment ids, word-level explanations are shown, and low-confidence predictions are flagged for review."),
-  bullet("**Responsible use:** the tool supports teaching improvement. It must not be used on its own to evaluate, rank or punish staff; this is stated in the app and in every PDF report."),
+  bullet("**Privacy:** anonymisation runs first, so an external LLM never receives names, e-mails, phone numbers or student IDs. The dashboard and PDF reports show only anonymised text. With the LLM off, all processing stays on the local computer."),
+  bullet("**Fairness and bias:** accuracy is reported per language. Tajik and mixed-language results are less reliable, and the app says so. Respondents are self-selected, and sarcasm is usually misread."),
+  bullet("**Transparency and no fabrication:** all numbers and recommendations come from our own code. Every quote and recommendation links to comment ids, and the LLM may only rephrase these facts."),
+  bullet("**Responsible use:** the tool supports course improvement. It must not be used on its own to evaluate, rank or punish individual lecturers; this is stated in the app and in every PDF report."),
 
   H1("6. Summary of results and reflection on teamwork"),
-  P("We delivered a working prototype with four intelligent behaviours (sentiment analysis, topic classification, summarisation and recommendation), plus rule-based language detection and anonymisation. It runs offline on a normal laptop, and transformers and LLMs are optional. The main technical lesson was that, with little labelled data, **combining expert knowledge with machine learning** (the sentiment lexicon) helped more than the choice of model. A second lesson was that a separate held-out test set gives lower but more honest numbers than cross-validation."),
-  P("**Teamwork.** Responsibilities followed the plan in our proposal. Murtuzo Mamadziyoev coordinated the project and built the pipeline, summaries and recommendations. Zulhija Zavurbekova worked on the sentiment models and the evaluation. Omina Aynulloeva worked on topic classification and data labelling. Fariza Mavlododova built the Streamlit dashboard and handled data collection and testing. Our main challenges were labelling consistently (especially deciding what counts as *neutral*), the weak transformer performance on Tajik, and keeping the demo fast on a laptop CPU."),
-  P("**Future work:** collect and label real (anonymised) survey comments with university permission; have native speakers review the Tajik lexicon; add aspect-level analysis for comments that mention several topics; and fine-tune a multilingual transformer once more labelled data is available."),
+  P("We built a working, evaluated prototype with four intelligent behaviours, rule-based language detection and anonymisation, tested on synthetic multilingual data, a real public dataset and a challenge set. Our main lessons: with little labelled data, expert knowledge (the lexicon) and **real** data helped more than the choice of model; and a pre-trained \"multilingual\" model can still fail completely on a low-resource language such as Tajik."),
+  P("**Teamwork.** Responsibilities followed our proposal. Murtuzo Mamadziyoev coordinated the project and built the pipeline, summaries and recommendations. Zulhija Zavurbekova worked on the sentiment models and the evaluation. Omina Aynulloeva worked on topic classification and data labelling. Fariza Mavlododova built the Streamlit dashboard and handled data collection and testing."),
+  P("**Future work:** with university permission, collect and label real anonymised feedback in Russian and Tajik; add aspect-level analysis so that one comment can carry several topic and sentiment labels (which would solve the mixed-comment problem); and add sarcasm examples to the training data."),
 
   H2("References"),
   ...[
     "Barbieri, F., Espinosa Anke, L. & Camacho-Collados, J. (2022). XLM-T: Multilingual language models in Twitter for sentiment analysis and beyond. LREC 2022.",
     "Conneau, A. et al. (2020). Unsupervised cross-lingual representation learning at scale (XLM-RoBERTa). ACL 2020.",
     "He, P., Gao, J. & Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. ICLR 2023.",
+    "Kaggle. Student feedback dataset (finalDataset0.2.xlsx): student feedback from a university in North India, 6 categories, labels -1/0/1.",
     "Laurer, M., van Atteveldt, W., Casas, A. & Welbers, K. (2024). Less annotating, more classifying: Addressing the data scarcity issue of supervised machine learning with deep transfer learning and BERT-NLI. Political Analysis, 32(1).",
     "Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
     "Wolf, T. et al. (2020). Transformers: State-of-the-art natural language processing. EMNLP 2020 (System Demonstrations).",
-    "Yin, W., Hay, J. & Roth, D. (2019). Benchmarking zero-shot text classification: Datasets, evaluation and entailment approach. EMNLP-IJCNLP 2019.",
-  ].map((t) => new Paragraph({ spacing: { after: 40 }, indent: { left: 360, hanging: 360 }, children: [new TextRun({ text: t, size: 18 })] })),
+  ].map((t) => new Paragraph({ spacing: { after: 30 }, indent: { left: 360, hanging: 360 }, children: [new TextRun({ text: t, size: 17 })] })),
 ];
 
 const doc = new Document({

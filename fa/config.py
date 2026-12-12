@@ -9,6 +9,7 @@ RESULTS_DIR = ROOT / "results"
 LABELLED_CSV = DATA_DIR / "labelled_comments.csv"
 HELDOUT_CSV = DATA_DIR / "heldout_test.csv"
 SAMPLE_SURVEY_CSV = DATA_DIR / "sample_survey.csv"
+CHALLENGE_CSV = DATA_DIR / "challenge_set.csv"
 
 SENTIMENTS = ["positive", "neutral", "negative"]
 TOPICS = ["teaching", "materials", "workload", "assessment", "facilities"]

@@ -87,3 +87,13 @@ def test_llm_summary_request(monkeypatch):
     with pytest.raises(RuntimeError):
         monkeypatch.delenv("OPENAI_API_KEY", raising=False)
         summarize.llm_summary(df, [], provider="openai")
+
+
+def test_public_dataset_loader_and_split():
+    from fa.public_data import PUBLIC_XLSX, load_public, split_public
+    pub = load_public(PUBLIC_XLSX)
+    assert len(pub) > 1000 and set(pub.sentiment) == set(SENTIMENTS)
+    assert set(pub.topic) <= set(TOPICS) | {""}
+    train, test = split_public(pub)
+    norm = lambda s: set(s.str.lower().str.strip(" .!"))  # noqa: E731
+    assert not (norm(train.text) & norm(test.text)), "identical texts leaked between train and test"

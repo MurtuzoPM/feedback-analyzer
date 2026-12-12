@@ -1,46 +1,46 @@
-text,language,sentiment,topic,sentiment_classical,topic_classical,sentiment_transformer,topic_zeroshot,sentiment_hybrid
-"Honestly the teacher made me like statistics for the first time, huge thanks",en,positive,teaching,positive,teaching,positive,teaching,positive
-Can't complain about the lecturer but proofs could be explained a bit slower,en,neutral,teaching,neutral,teaching,negative,teaching,neutral
-"He never explains why, just writes formulas on the board and leaves",en,negative,teaching,negative,teaching,negative,materials,negative
-"The Moodle page was super organised, everything in one place",en,positive,materials,positive,materials,positive,workload,positive
-The reading pack is about 200 pages,en,neutral,materials,neutral,workload,neutral,teaching,neutral
-Slides look like they were made 15 years ago and have typos everywhere,en,negative,materials,positive,materials,negative,materials,negative
-"Manageable course, I could also keep my part-time job",en,positive,workload,positive,workload,positive,facilities,positive
-About two assignments per month,en,neutral,workload,neutral,workload,neutral,workload,neutral
-I slept 4 hours a night during project weeks because of this module,en,negative,workload,neutral,workload,neutral,workload,neutral
-"Clear marking scheme and quick results, thank you",en,positive,assessment,positive,teaching,positive,assessment,positive
-The final exam is open book,en,neutral,assessment,neutral,assessment,neutral,assessment,neutral
-Got 40% on the essay and zero comments explaining why,en,negative,assessment,negative,assessment,negative,assessment,negative
-Lab PCs are fast now that they upgraded them,en,positive,facilities,positive,materials,positive,teaching,positive
-We were in the old building this term,en,neutral,facilities,neutral,facilities,neutral,facilities,neutral
-"Room 210 has no ventilation, people were falling asleep",en,negative,facilities,neutral,facilities,negative,facilities,neutral
-"Лучший преподаватель на факультете, объясняет так, что понятно даже мне",ru,positive,teaching,positive,teaching,positive,teaching,positive
-"Преподаватель нормальный, но иногда отвлекается от темы",ru,neutral,teaching,neutral,teaching,negative,teaching,neutral
-Лектор опаздывает на каждое занятие и уходит раньше,ru,negative,teaching,negative,teaching,neutral,workload,negative
-Видео с разбором задач просто спасение,ru,positive,materials,neutral,workload,positive,assessment,positive
-"Учебник на английском, есть русский перевод в библиотеке",ru,neutral,materials,neutral,materials,neutral,materials,neutral
-"В презентациях одни картинки без объяснений, по ним ничего не понять",ru,negative,materials,negative,teaching,negative,materials,negative
-"Задания посильные, сроки адекватные",ru,positive,workload,positive,workload,positive,workload,positive
-Две лабораторные в месяц и курсовая,ru,neutral,workload,neutral,workload,neutral,workload,neutral
-"Из-за этого курса я не спал всю сессию, задания бесконечные",ru,negative,workload,negative,workload,negative,workload,negative
-"Экзамен честный, всё было по пройденному материалу",ru,positive,assessment,neutral,assessment,neutral,assessment,neutral
-"Экзамен устный, по билетам",ru,neutral,assessment,neutral,assessment,neutral,assessment,neutral
-Поставили неуд без объяснения причин,ru,negative,assessment,negative,teaching,negative,facilities,negative
-"Наконец-то поменяли старые компьютеры, работать стало приятно",ru,positive,facilities,neutral,facilities,positive,facilities,neutral
-Занятия проходят во втором корпусе,ru,neutral,facilities,neutral,facilities,neutral,facilities,neutral
-В аудитории не работает проектор уже месяц,ru,negative,facilities,negative,facilities,negative,facilities,negative
-"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам",tg,positive,teaching,neutral,teaching,neutral,teaching,neutral
-"Муаллим хуб аст, аммо баъзан аз мавзӯъ дур меравад",tg,neutral,teaching,neutral,teaching,neutral,teaching,neutral
-Муаллим ҳар дарс дер меояд ва барвақт меравад,tg,negative,teaching,negative,teaching,neutral,workload,negative
-Видеоҳои ҳалли масъалаҳо хеле фоиданок буданд,tg,positive,materials,negative,materials,neutral,materials,neutral
-Китоби дарсӣ бо забони англисӣ аст,tg,neutral,materials,neutral,materials,neutral,materials,neutral
-"Дар презентатсияҳо танҳо расмҳо ҳастанд, ҳеҷ чиз фаҳмо нест",tg,negative,materials,positive,materials,neutral,materials,positive
-"Супоришҳо осон нестанд, вале мӯҳлатҳо мувофиқанд",tg,positive,workload,positive,workload,neutral,assessment,positive
-Дар як моҳ ду кори лабораторӣ ва як кори курсӣ,tg,neutral,workload,neutral,assessment,neutral,workload,neutral
-Аз сабаби ин фан тамоми ҳафта хоб накардам,tg,negative,workload,neutral,workload,neutral,workload,neutral
-"Имтиҳон одилона буд, ҳама саволҳо аз мавзӯъҳои гузашта буданд",tg,positive,assessment,positive,assessment,neutral,assessment,positive
-Имтиҳон шифоҳӣ аст,tg,neutral,assessment,neutral,assessment,neutral,assessment,neutral
-Баҳои паст гузоштанд ва сабабашро нагуфтанд,tg,negative,assessment,neutral,assessment,neutral,assessment,neutral
-"Компютерҳои кӯҳнаро иваз карданд, ҳоло кор кардан осон аст",tg,positive,facilities,positive,facilities,neutral,facilities,positive
-Дарсҳо дар бинои дуюм мегузаранд,tg,neutral,facilities,neutral,teaching,neutral,facilities,neutral
-Проектор дар синфхона як моҳ боз кор намекунад,tg,negative,facilities,negative,facilities,neutral,workload,negative
+text,language,sentiment,topic,sentiment_classical,sentiment_final,topic_classical,topic_final,sentiment_transformer,topic_zeroshot,sentiment_hybrid
+"Honestly the teacher made me like statistics for the first time, huge thanks",en,positive,teaching,positive,positive,teaching,teaching,positive,teaching,positive
+Can't complain about the lecturer but proofs could be explained a bit slower,en,neutral,teaching,neutral,neutral,teaching,teaching,negative,teaching,neutral
+"He never explains why, just writes formulas on the board and leaves",en,negative,teaching,negative,negative,teaching,teaching,negative,materials,negative
+"The Moodle page was super organised, everything in one place",en,positive,materials,positive,positive,materials,assessment,positive,workload,positive
+The reading pack is about 200 pages,en,neutral,materials,neutral,neutral,workload,materials,neutral,teaching,neutral
+Slides look like they were made 15 years ago and have typos everywhere,en,negative,materials,positive,negative,materials,materials,negative,materials,negative
+"Manageable course, I could also keep my part-time job",en,positive,workload,positive,neutral,workload,materials,positive,facilities,neutral
+About two assignments per month,en,neutral,workload,neutral,neutral,workload,workload,neutral,workload,neutral
+I slept 4 hours a night during project weeks because of this module,en,negative,workload,neutral,neutral,workload,workload,neutral,workload,neutral
+"Clear marking scheme and quick results, thank you",en,positive,assessment,positive,positive,teaching,assessment,positive,assessment,positive
+The final exam is open book,en,neutral,assessment,neutral,positive,assessment,assessment,neutral,assessment,neutral
+Got 40% on the essay and zero comments explaining why,en,negative,assessment,negative,negative,assessment,assessment,negative,assessment,negative
+Lab PCs are fast now that they upgraded them,en,positive,facilities,positive,positive,materials,facilities,positive,teaching,positive
+We were in the old building this term,en,neutral,facilities,neutral,neutral,facilities,materials,neutral,facilities,neutral
+"Room 210 has no ventilation, people were falling asleep",en,negative,facilities,neutral,neutral,facilities,facilities,negative,facilities,neutral
+"Лучший преподаватель на факультете, объясняет так, что понятно даже мне",ru,positive,teaching,positive,positive,teaching,teaching,positive,teaching,positive
+"Преподаватель нормальный, но иногда отвлекается от темы",ru,neutral,teaching,neutral,neutral,teaching,teaching,negative,teaching,neutral
+Лектор опаздывает на каждое занятие и уходит раньше,ru,negative,teaching,negative,negative,teaching,workload,neutral,workload,negative
+Видео с разбором задач просто спасение,ru,positive,materials,neutral,positive,workload,workload,positive,assessment,positive
+"Учебник на английском, есть русский перевод в библиотеке",ru,neutral,materials,neutral,neutral,materials,materials,neutral,materials,neutral
+"В презентациях одни картинки без объяснений, по ним ничего не понять",ru,negative,materials,negative,negative,teaching,teaching,negative,materials,negative
+"Задания посильные, сроки адекватные",ru,positive,workload,positive,positive,workload,workload,positive,workload,positive
+Две лабораторные в месяц и курсовая,ru,neutral,workload,neutral,neutral,workload,workload,neutral,workload,neutral
+"Из-за этого курса я не спал всю сессию, задания бесконечные",ru,negative,workload,negative,negative,workload,workload,negative,workload,negative
+"Экзамен честный, всё было по пройденному материалу",ru,positive,assessment,neutral,positive,assessment,assessment,neutral,assessment,neutral
+"Экзамен устный, по билетам",ru,neutral,assessment,neutral,neutral,assessment,assessment,neutral,assessment,neutral
+Поставили неуд без объяснения причин,ru,negative,assessment,negative,negative,teaching,teaching,negative,facilities,negative
+"Наконец-то поменяли старые компьютеры, работать стало приятно",ru,positive,facilities,neutral,neutral,facilities,facilities,positive,facilities,neutral
+Занятия проходят во втором корпусе,ru,neutral,facilities,neutral,neutral,facilities,facilities,neutral,facilities,neutral
+В аудитории не работает проектор уже месяц,ru,negative,facilities,negative,negative,facilities,facilities,negative,facilities,negative
+"Муаллим дарсро бо шавқ мегузаронад, ман фанро дӯст доштам",tg,positive,teaching,neutral,neutral,teaching,teaching,neutral,teaching,neutral
+"Муаллим хуб аст, аммо баъзан аз мавзӯъ дур меравад",tg,neutral,teaching,neutral,neutral,teaching,teaching,neutral,teaching,neutral
+Муаллим ҳар дарс дер меояд ва барвақт меравад,tg,negative,teaching,negative,negative,teaching,teaching,neutral,workload,negative
+Видеоҳои ҳалли масъалаҳо хеле фоиданок буданд,tg,positive,materials,negative,negative,materials,materials,neutral,materials,negative
+Китоби дарсӣ бо забони англисӣ аст,tg,neutral,materials,neutral,neutral,materials,materials,neutral,materials,neutral
+"Дар презентатсияҳо танҳо расмҳо ҳастанд, ҳеҷ чиз фаҳмо нест",tg,negative,materials,positive,negative,materials,materials,neutral,materials,negative
+"Супоришҳо осон нестанд, вале мӯҳлатҳо мувофиқанд",tg,positive,workload,positive,neutral,workload,workload,neutral,assessment,neutral
+Дар як моҳ ду кори лабораторӣ ва як кори курсӣ,tg,neutral,workload,neutral,neutral,assessment,workload,neutral,workload,neutral
+Аз сабаби ин фан тамоми ҳафта хоб накардам,tg,negative,workload,neutral,positive,workload,workload,neutral,workload,positive
+"Имтиҳон одилона буд, ҳама саволҳо аз мавзӯъҳои гузашта буданд",tg,positive,assessment,positive,positive,assessment,assessment,neutral,assessment,positive
+Имтиҳон шифоҳӣ аст,tg,neutral,assessment,neutral,neutral,assessment,assessment,neutral,assessment,neutral
+Баҳои паст гузоштанд ва сабабашро нагуфтанд,tg,negative,assessment,neutral,neutral,assessment,assessment,neutral,assessment,neutral
+"Компютерҳои кӯҳнаро иваз карданд, ҳоло кор кардан осон аст",tg,positive,facilities,positive,negative,facilities,facilities,neutral,facilities,negative
+Дарсҳо дар бинои дуюм мегузаранд,tg,neutral,facilities,neutral,neutral,teaching,teaching,neutral,facilities,neutral
+Проектор дар синфхона як моҳ боз кор намекунад,tg,negative,facilities,negative,negative,facilities,facilities,neutral,workload,negative

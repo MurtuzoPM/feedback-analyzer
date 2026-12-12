@@ -15,6 +15,7 @@ from fa.config import (LANGUAGES, RESULTS_DIR, SAMPLE_SURVEY_CSV, SENTIMENT_COLO
 from fa.models import (SENTIMENT_BACKENDS, TOPIC_BACKENDS, explain_classical, predict_sentiment, predict_topic,
                        transformers_available)
 from fa.pipeline import analyse, prepare
+from fa.public_data import PUBLIC_CSV
 from fa.preprocess import anonymise, clean_text, detect_language
 from fa.recommend import RULES, _matches, recommend
 from fa.report_pdf import build_pdf
@@ -67,13 +68,16 @@ def sentiment_bar(df, by, title, normalise=False):
 st.sidebar.title("Feedback Analyzer")
 st.sidebar.caption("AI analysis of student course feedback in English, Russian and Tajik")
 
-source = st.sidebar.radio("Data source", ["Sample survey (demo)", "Upload CSV / Excel"])
+source = st.sidebar.radio("Data source", ["Sample survey (demo)", "Real public dataset (English)", "Upload CSV / Excel"],
+                          help="The public dataset contains real feedback from 185 students at a university in North India (Kaggle).")
 if source.startswith("Upload"):
     up = st.sidebar.file_uploader("Survey export", type=["csv", "xlsx", "xls"])
     if up is None:
         st.info("Upload a survey export with one comment per row, or switch to the sample survey.")
         st.stop()
     raw = read_upload(up.getvalue(), up.name)
+elif source.startswith("Real public"):
+    raw = pd.read_csv(PUBLIC_CSV).rename(columns={"category": "survey question", "sentiment": "human label"})
 else:
     raw = pd.read_csv(SAMPLE_SURVEY_CSV)
 
@@ -87,7 +91,7 @@ with st.sidebar.expander("Column mapping", expanded=source.startswith("Upload"))
         g = guess(cols, *keys)
         v = st.selectbox(label, opt, index=opt.index(g) if g else 0)
         return None if v == none else v
-    course_col = pick("Course", "course", "module", "subject")
+    course_col = pick("Course", "course", "module", "subject", "survey question", "category")
     semester_col = pick("Semester", "semester", "term")
     rating_col = pick("Numeric rating (optional)", "rating", "score")
 
@@ -301,24 +305,36 @@ with tab_eval:
         st.info("Run `python evaluate.py --transformers` to produce evaluation results.")
     else:
         m = json.loads(path.read_text())
-        st.write(f"Labelled training set: **{m['data']['labelled']}** comments · separate held-out test set: "
-                 f"**{m['data']['heldout']}** comments · rule-based language detection accuracy: "
+        d = m["data"]
+        st.write(f"Our labelled set: **{d['labelled']}** comments (en/ru/tg) · held-out test: **{d['heldout']}** · "
+                 f"real public dataset: **{d.get('public_train', 0)}** train / **{d.get('public_test', 0)}** test · "
+                 f"challenge set: **{d.get('challenge', 0)}** · language detection accuracy: "
                  f"**{m['language_detection_accuracy']:.1%}**")
+        st.caption("Final model = trained on our labelled set + the public training split. "
+                   "'Ours only' = trained on our labelled set alone. Test sets are never used for training.")
         rows = []
         names_map = {
             "sentiment_majority_baseline_heldout": ("Sentiment", "Majority-class baseline", "held-out"),
-            "sentiment_tfidf_only_cv": ("Sentiment", "TF-IDF + LR (no lexicon)", "5-fold CV"),
-            "sentiment_tfidf_only_heldout": ("Sentiment", "TF-IDF + LR (no lexicon)", "held-out"),
-            "sentiment_classical_cv": ("Sentiment", "TF-IDF + lexicon + LR", "5-fold CV"),
-            "sentiment_classical_heldout": ("Sentiment", "TF-IDF + lexicon + LR", "held-out"),
+            "sentiment_tfidf_only_heldout": ("Sentiment", "Ours only: TF-IDF + LR (no lexicon)", "held-out"),
+            "sentiment_classical_cv": ("Sentiment", "Ours only: TF-IDF + lexicon + LR", "5-fold CV"),
+            "sentiment_classical_heldout": ("Sentiment", "Ours only: TF-IDF + lexicon + LR", "held-out"),
+            "sentiment_classical_public": ("Sentiment", "Ours only: TF-IDF + lexicon + LR", "real public test"),
+            "sentiment_publiconly_heldout": ("Sentiment", "Public data only", "held-out"),
+            "sentiment_publiconly_public": ("Sentiment", "Public data only", "real public test"),
+            "sentiment_final_heldout": ("Sentiment", "FINAL (ours + public)", "held-out"),
+            "sentiment_final_public": ("Sentiment", "FINAL (ours + public)", "real public test"),
             "sentiment_transformer_heldout": ("Sentiment", "XLM-RoBERTa (pre-trained)", "held-out"),
-            "sentiment_transformer_labelled": ("Sentiment", "XLM-RoBERTa (pre-trained)", "labelled set"),
-            "sentiment_hybrid_heldout": ("Sentiment", "Hybrid (LR + XLM-R)", "held-out"),
+            "sentiment_transformer_public": ("Sentiment", "XLM-RoBERTa (pre-trained)", "real public test"),
+            "sentiment_hybrid_heldout": ("Sentiment", "Hybrid (final + XLM-R)", "held-out"),
+            "sentiment_hybrid_public": ("Sentiment", "Hybrid (final + XLM-R)", "real public test"),
+            "sentiment_majority_baseline_public": ("Sentiment", "Majority-class baseline", "real public test"),
             "topic_majority_baseline_heldout": ("Topic", "Majority-class baseline", "held-out"),
-            "topic_classical_cv": ("Topic", "TF-IDF + LR", "5-fold CV"),
-            "topic_classical_heldout": ("Topic", "TF-IDF + LR", "held-out"),
+            "topic_classical_cv": ("Topic", "Ours only: TF-IDF + LR", "5-fold CV"),
+            "topic_classical_heldout": ("Topic", "Ours only: TF-IDF + LR", "held-out"),
+            "topic_final_heldout": ("Topic", "FINAL (ours + public)", "held-out"),
+            "topic_final_public_long": ("Topic", "FINAL (ours + public)", "real public test, ≥4 words"),
             "topic_zeroshot_heldout": ("Topic", "Zero-shot mDeBERTa", "held-out"),
-            "topic_zeroshot_labelled": ("Topic", "Zero-shot mDeBERTa", "labelled set"),
+            "topic_zeroshot_public_long": ("Topic", "Zero-shot mDeBERTa", "real public test, ≥4 words"),
         }
         for key, (task, model, split) in names_map.items():
             if key in m:
@@ -328,6 +344,16 @@ with tab_eval:
                              "macro F1": r["macro_f1"], "F1 en": bl.get("en", {}).get("macro_f1"),
                              "F1 ru": bl.get("ru", {}).get("macro_f1"), "F1 tg": bl.get("tg", {}).get("macro_f1")})
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        ch = {k: m[k] for k in ["challenge_final", "challenge_transformer", "challenge_hybrid"] if k in m}
+        if ch:
+            st.subheader("Challenge set: sarcasm, mixed sentiment, code-switching")
+            st.dataframe(pd.DataFrame(ch).rename(columns=lambda c: c.replace("challenge_", "")).style.format("{:.0%}"),
+                         use_container_width=True)
+        err_path = RESULTS_DIR / "error_examples.csv"
+        if err_path.exists():
+            st.subheader("Examples of incorrect classifications (final sentiment model)")
+            st.dataframe(pd.read_csv(err_path), hide_index=True, use_container_width=True, height=260)
+        st.subheader("Confusion matrices")
         imgs = sorted(RESULTS_DIR.glob("cm_*.png"))
         for i in range(0, len(imgs), 3):
             cs = st.columns(3)

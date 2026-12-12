@@ -65,7 +65,7 @@ async function iconCircle(slide, Comp, x, y, d, fill, name) {
 }
 function text(slide, t, o) { slide.addText(t, Object.assign({ isTextBox: true, margin: 0, color: C.text1, fontSize: 14, valign: "top" }, o)); }
 function content(title, section) { const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section }); s.addText(title, { placeholder: "title" }); return s; }
-const f2 = (x) => (x == null ? "–" : x.toFixed(2));
+const f2 = (x) => (x == null ? "–" : (Math.round(x * 100 + 1e-9) / 100).toFixed(2));
 const pct = (x) => Math.round(x * 100) + "%";
 const get = (k) => M[k] || null;
 
@@ -122,80 +122,100 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
 
   // ============================================================ 5 Data
   pres.addSection({ title: "Models and results" });
-  s = content("Our labelled dataset", "Models and results");
+  s = content("Four data sets, kept apart", "Models and results");
   const n = M.data;
-  const dcards = [[String(n.labelled), "hand-labelled comments\nfor training"], [String(n.heldout), "separate test comments,\ninformal style"], ["5 × 3", "topics × sentiments,\nbalanced per language"]];
-  dcards.forEach(([v, l], i) => {
-    const y = 1.3 + i * 1.25;
-    text(s, v, { x: 0.5, y, w: 1.9, h: 0.9, fontSize: 40, bold: true, color: C.accent1, fontFace: THEME.headFontFace, valign: "middle" });
-    text(s, l, { x: 2.45, y: y + 0.1, w: 2.4, h: 0.8, fontSize: 14, valign: "middle" });
-  });
-  s.addChart(pres.charts.BAR, [
-    { name: "Positive", labels: ["English", "Russian", "Tajik"], values: [40, 35, 31] },
-    { name: "Neutral", labels: ["English", "Russian", "Tajik"], values: [40, 35, 30] },
-    { name: "Negative", labels: ["English", "Russian", "Tajik"], values: [40, 35, 35] },
-  ], {
-    x: 5.2, y: 1.2, w: 4.3, h: 3.8, barDir: "col", barGrouping: "stacked", chartColors: [HEX.accent2, HEX.accent5, HEX.accent3],
-    showTitle: true, title: "Training comments by language", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "ctr", dataLabelColor: "FFFFFF", dataLabelFontSize: 10, dataLabelFontFace: "+mn-lt",
-    showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
-    catAxisLabelColor: HEX.accent6, valAxisLabelColor: HEX.accent6, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", catAxisLabelFontSize: 11, valAxisLabelFontSize: 10,
-    valGridLine: { color: "E3E7EA", size: 0.5 }, catGridLine: { style: "none" }, objectName: "dataset chart",
-  });
-  s.addNotes(`Speaker: ${SPEAKERS.data}. We wrote and labelled ${n.labelled} realistic comments ourselves: equal numbers per topic and sentiment, in English, Russian and Tajik. No real student data is used. To test honestly, we wrote ${n.heldout} more comments in a different, informal style and never trained on them.`);
+  const dsets = [
+    [fa.FaPenFancy, String(n.labelled), "our labelled comments", "English, Russian, Tajik; synthetic, AI-assisted and reviewed by us · training", HEX.accent1],
+    [fa.FaUniversity, String(n.public_train + n.public_test), "real student comments", `public Kaggle dataset, India, English · ${n.public_train} train / ${n.public_test} test`, HEX.accent2],
+    [fa.FaClipboardCheck, String(n.heldout), "held-out comments", "en/ru/tg, informal style · test only", HEX.dk2],
+    [fa.FaExclamationTriangle, String(n.challenge), "challenge comments", "sarcasm, mixed sentiment, code-switching · test only", HEX.accent4],
+  ];
+  for (let i = 0; i < dsets.length; i++) {
+    const [ic, num, h, d, col] = dsets[i];
+    const x = 0.5 + (i % 2) * 4.6, y = 1.25 + Math.floor(i / 2) * 1.95;
+    await iconCircle(s, ic, x, y + 0.1, 0.7, col, h);
+    text(s, num, { x: x + 0.9, y, w: 1.5, h: 0.75, fontSize: 36, bold: true, color: C.text2, fontFace: THEME.headFontFace, valign: "middle" });
+    text(s, h, { x: x + 2.35, y: y + 0.05, w: 1.95, h: 0.7, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
+    text(s, d, { x: x + 0.9, y: y + 0.8, w: 3.45, h: 0.8, fontSize: 13 });
+  }
+  s.addNotes(`Speaker: ${SPEAKERS.data}. Four data sets: our ${n.labelled} synthetic multilingual comments (AI-assisted, reviewed by us; real university data would need permission), ${n.public_train + n.public_test} real public comments, ${n.heldout} held-out and ${n.challenge} challenge comments. Test sets are never used for training. Full script: SPEAKER_NOTES.md.`);
 
   // ============================================================ 6 Topic classification
   s = content("Topics: trained vs zero-shot", "Models and results");
-  const tc = get("topic_classical_heldout"), tz = get("topic_zeroshot_heldout"), tb = get("topic_majority_baseline_heldout");
-  const topicRows = [["Majority baseline", tb], ["Zero-shot mDeBERTa (no training)", tz], ["TF-IDF + logistic regression (ours)", tc]].filter(r => r[1]);
-  s.addChart(pres.charts.BAR, [{ name: "Macro F1 (held-out)", labels: topicRows.map(r => r[0]), values: topicRows.map(r => r[1].macro_f1) }], {
-    x: 0.5, y: 1.2, w: 5.4, h: 3.8, barDir: "bar", chartColors: [HEX.accent1],
-    showTitle: true, title: "Topic macro-F1 on the held-out test set", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelColor: HEX.dk1, dataLabelFontSize: 11, dataLabelFontFace: "+mn-lt",
-    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, showLegend: false,
-    catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "topic chart",
+  const tf = get("topic_final_heldout"), tz = get("topic_zeroshot_heldout"), tb = get("topic_majority_baseline_heldout");
+  const tfp = get("topic_final_public"), tzp = get("topic_zeroshot_public"), tfl = get("topic_final_public_long");
+  const tLabels = ["Majority baseline", "Zero-shot mDeBERTa", "Ours: TF-IDF + LR"];
+  s.addChart(pres.charts.BAR, [
+    { name: "Held-out (en/ru/tg)", labels: tLabels, values: [tb.macro_f1, tz.macro_f1, tf.macro_f1] },
+    { name: "Real public test", labels: tLabels, values: [get("topic_majority_baseline_public").macro_f1, tzp.macro_f1, tfp.macro_f1] },
+  ], {
+    x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent1, HEX.accent2],
+    showTitle: true, title: "Topic macro-F1 on unseen comments", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelColor: HEX.dk1, dataLabelFontSize: 10, dataLabelFontFace: "+mn-lt",
+    showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
+    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt",
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "topic chart",
   });
   text(s, [
-    { text: "Training on our labels wins", options: { bold: true, color: C.text2, fontSize: 18, breakLine: true } },
-    { text: `Our classifier: ${f2(tc.macro_f1)} macro-F1 on unseen comments (${f2(get("topic_classical_cv").macro_f1)} in 5-fold cross-validation).`, options: { breakLine: true } },
+    { text: "Training on labels wins", options: { bold: true, color: C.text2, fontSize: 18, breakLine: true } },
+    { text: `Ours: ${f2(tf.macro_f1)} on held-out, ${f2(tfl.macro_f1)} on real comments of 4+ words.`, options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
-    { text: tz ? `Zero-shot needs no labels at all and still reaches ${f2(tz.macro_f1)}: useful for a new topic list.` : "Zero-shot needs no labels: useful when the topic list changes.", options: { breakLine: true } },
+    { text: `Zero-shot needs no labels and reaches ${f2(tz.macro_f1)}, but only ${f2(tzp.macro_f1)} on real data.`, options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
-    { text: "Character n-grams handle Russian and Tajik word endings.", options: {} },
-  ], { x: 6.2, y: 1.35, w: 3.3, h: 3.6, fontSize: 14 });
-  s.addNotes(`Speaker: ${SPEAKERS.data}. Topic detection compares a classical model trained on our labels (TF-IDF word and character n-grams plus logistic regression) with zero-shot classification by a multilingual transformer that was never trained on our data. Explain macro-F1 briefly: the average F1 across the five topics.`);
+    { text: "One-word answers like “good” carry no topic at all.", options: {} },
+  ], { x: 6.4, y: 1.35, w: 3.1, h: 3.6, fontSize: 14 });
+  s.addNotes(`Speaker: ${SPEAKERS.data}. See SPEAKER_NOTES.md.`);
 
-  // ============================================================ 7 Sentiment
+  // ============================================================ 7 Real data
+  s = content("Is synthetic data enough?", "Models and results");
+  const rLabels = ["Ours only", "Public only", "Ours + public (final)"];
+  s.addChart(pres.charts.BAR, [
+    { name: "Held-out (en/ru/tg)", labels: rLabels, values: [get("sentiment_classical_heldout").macro_f1, get("sentiment_publiconly_heldout").macro_f1, get("sentiment_final_heldout").macro_f1] },
+    { name: "Real public test", labels: rLabels, values: [get("sentiment_classical_public").macro_f1, get("sentiment_publiconly_public").macro_f1, get("sentiment_final_public").macro_f1] },
+  ], {
+    x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent1, HEX.accent2],
+    showTitle: true, title: "Sentiment macro-F1 by training data", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelColor: HEX.dk1, dataLabelFontSize: 10, dataLabelFontFace: "+mn-lt",
+    showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
+    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt",
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "real data chart",
+  });
+  text(s, [
+    { text: `${f2(get("sentiment_classical_public").macro_f1)} → ${f2(get("sentiment_final_public").macro_f1)}`, options: { bold: true, color: C.accent2, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
+    { text: "on real feedback after adding real training data", options: { breakLine: true } },
+    { text: " ", options: { breakLine: true, fontSize: 6 } },
+    { text: "Synthetic data alone did not generalise. Real data alone fails on Russian and Tajik. Together they work on both.", options: {} },
+  ], { x: 6.4, y: 1.35, w: 3.1, h: 3.6, fontSize: 14 });
+  s.addNotes(`Speaker: ${SPEAKERS.data} (then hand over to Zulhija). See SPEAKER_NOTES.md.`);
+
+  // ============================================================ 8 Sentiment lexicon
   s = content("Sentiment: knowledge helps", "Models and results");
   const sRows = [
     ["Baseline", get("sentiment_majority_baseline_heldout")],
     ["TF-IDF", get("sentiment_tfidf_only_heldout")],
     ["+ lexicon", get("sentiment_classical_heldout")],
     ["XLM-R", get("sentiment_transformer_heldout")],
-    ["Hybrid", get("sentiment_hybrid_heldout")],
   ].filter(r => r[1]);
   s.addChart(pres.charts.BAR, [{ name: "Macro F1", labels: sRows.map(r => r[0]), values: sRows.map(r => r[1].macro_f1) }], {
     x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "col", chartColors: [HEX.accent1], showLegend: false,
-    showTitle: true, title: "Sentiment macro-F1 on the held-out test set", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+    showTitle: true, title: "Sentiment macro-F1, held-out set (en/ru/tg)", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelColor: HEX.dk1, dataLabelFontSize: 11, dataLabelFontFace: "+mn-lt",
-    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 10, catAxisLabelFontFace: "+mn-lt",
+    valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt",
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "sentiment chart",
   });
   const sc = get("sentiment_classical_heldout"), so = get("sentiment_tfidf_only_heldout");
   text(s, [
     { text: `${f2(so.macro_f1)} → ${f2(sc.macro_f1)}`, options: { bold: true, color: C.accent2, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
-    { text: "macro-F1 after adding our multilingual sentiment lexicon to the learned features", options: { breakLine: true } },
+    { text: "after adding our multilingual sentiment lexicon to the learned features", options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
-    { text: "With only 321 examples, words like “not”, “нет”, “намекунад” are hard to learn. The lexicon gives the model that knowledge directly.", options: {} },
+    { text: "With few examples, words like “not”, “нет”, “намекунад” are hard to learn. The lexicon gives the model that knowledge directly.", options: {} },
   ], { x: 6.4, y: 1.35, w: 3.1, h: 3.6, fontSize: 14 });
-  s.addNotes(`Speaker: ${SPEAKERS.models}. Sentiment was our hardest task. A pure TF-IDF model reached only ${f2(so.macro_f1)} macro-F1 on held-out data. Adding a hand-built lexicon of positive, negative and suggestion words in three languages (classical, knowledge-based AI) raised it to ${f2(sc.macro_f1)}. We also compare the pre-trained XLM-RoBERTa transformer and a hybrid that averages both models' probabilities.`);
+  s.addNotes(`Speaker: ${SPEAKERS.models}. See SPEAKER_NOTES.md.`);
 
-  // ============================================================ 8 Per-language
+  // ============================================================ 9 Per-language
   s = content("Fair across languages?", "Models and results");
   const langs = ["en", "ru", "tg"], lnames = ["English", "Russian", "Tajik"];
-  const perLang = [["Ours (TF-IDF + lexicon)", sc]];
-  if (get("sentiment_transformer_heldout")) perLang.push(["XLM-R", get("sentiment_transformer_heldout")]);
-  if (get("sentiment_hybrid_heldout")) perLang.push(["Hybrid", get("sentiment_hybrid_heldout")]);
+  const perLang = [["Ours (final)", get("sentiment_final_heldout")], ["XLM-R", get("sentiment_transformer_heldout")], ["Hybrid", get("sentiment_hybrid_heldout")]].filter(r => r[1]);
   s.addChart(pres.charts.BAR, perLang.map(([nm, r]) => ({ name: nm, labels: lnames, values: langs.map(l => r.by_language[l].macro_f1) })), {
     x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent1, HEX.accent4, HEX.accent2].slice(0, perLang.length),
     showTitle: true, title: "Sentiment macro-F1 by language (held-out)", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
@@ -204,16 +224,44 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
     valAxisMinVal: 0, valAxisMaxVal: 1, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt",
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "language chart",
   });
-  const tgTr = get("sentiment_transformer_heldout") ? get("sentiment_transformer_heldout").by_language.tg.macro_f1 : null;
+  const tgTr = get("sentiment_transformer_heldout").by_language.tg.macro_f1;
   text(s, [
     { text: "Tajik is low-resource", options: { bold: true, color: C.text2, fontSize: 18, breakLine: true } },
-    { text: tgTr != null ? `The pre-trained transformer scores only ${f2(tgTr)} on Tajik; our own labels close much of that gap.` : "Pre-trained models saw little Tajik text; our own labels help close the gap.", options: { breakLine: true } },
+    { text: `The pre-trained transformer scores only ${f2(tgTr)} on Tajik, no better than guessing. Our own Tajik labels reach ${f2(get("sentiment_final_heldout").by_language.tg.macro_f1)}.`, options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
-    { text: "We report every language separately and flag low-confidence predictions for a human to check.", options: {} },
+    { text: "We report every language separately and flag uncertain predictions.", options: {} },
   ], { x: 6.4, y: 1.35, w: 3.1, h: 3.6, fontSize: 14 });
-  s.addNotes(`Speaker: ${SPEAKERS.models} (then hand over to Murtuzo for slide 9). Fairness across languages is part of our ethics plan. Big pre-trained models are trained mostly on English and Russian, so Tajik results are weaker. Our own Tajik labels help. The test set is small (15 comments per language), so these numbers have wide uncertainty; we say this openly in the report.`);
+  s.addNotes(`Speaker: ${SPEAKERS.models}. See SPEAKER_NOTES.md.`);
 
-  // ============================================================ 9 Summary + recommendations
+  // ============================================================ 10 Where it fails
+  s = content("Where it still fails", "Models and results");
+  const cf = get("challenge_final"), ct = get("challenge_transformer");
+  const cLabels = ["Sarcasm", "Mixed sentiment", "Code-switching"], cKeys = ["sarcasm", "mixed", "code-switching"];
+  s.addChart(pres.charts.BAR, [
+    { name: "Ours (final)", labels: cLabels, values: cKeys.map(k => Math.round(cf[k] * 6)) },
+    ...(ct ? [{ name: "XLM-R", labels: cLabels, values: cKeys.map(k => Math.round(ct[k] * 6)) }] : []),
+  ], {
+    x: 0.5, y: 1.2, w: 4.6, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent1, HEX.accent4],
+    showTitle: true, title: "Correct, out of 6 per type", titleFontSize: 13, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+    showValue: true, dataLabelPosition: "outEnd", dataLabelColor: HEX.dk1, dataLabelFontSize: 11, dataLabelFontFace: "+mn-lt",
+    showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
+    valAxisMinVal: 0, valAxisMaxVal: 6, valAxisHidden: true, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt",
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "challenge chart",
+  });
+  const fails = [
+    ["“Oh great, another lecture where he reads the slides for two hours. Truly inspiring.”", "negative → predicted positive: sarcasm"],
+    ["“Grading is fair, although feedback takes far too long.”", "mixed → predicted negative: one label is not enough"],
+    ["“very bad”", "labelled positive in the public data: label noise"],
+  ];
+  fails.forEach(([q, why], i) => {
+    const y = 1.25 + i * 1.25;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.4, y, w: 4.1, h: 1.1, fill: { color: C.background2 }, line: { color: C.background2 }, rectRadius: 0.08, objectName: `failure ${i + 1}` });
+    text(s, q, { x: 5.55, y: y + 0.08, w: 3.8, h: 0.6, fontSize: 13, italic: true, color: C.text2 });
+    text(s, why, { x: 5.55, y: y + 0.68, w: 3.8, h: 0.35, fontSize: 12, color: C.accent3 });
+  });
+  s.addNotes(`Speaker: ${SPEAKERS.models} (then hand over to Murtuzo). See SPEAKER_NOTES.md.`);
+
+  // ============================================================ 11 Summary + recommendations
   pres.addSection({ title: "Demo and reflection" });
   s = content("From comments to actions", "Demo and reflection");
   s.addImage({ path: path.join(SHOTS, "02b_course_report_evidence.png"), x: 0.5, y: 1.2, w: 5.4, h: 3.6, sizing: { type: "crop", w: 5.4, h: 3.6 }, objectName: "course report screenshot" });
@@ -234,7 +282,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
   s = content("Live demo", "Demo and reflection");
   s.addImage({ path: path.join(SHOTS, "01_overview.png"), x: 3.6, y: 1.2, w: 5.9, h: 3.9, sizing: { type: "crop", w: 5.9, h: 3.9 }, objectName: "dashboard screenshot" });
   s.addShape(pres.shapes.RECTANGLE, { x: 3.6, y: 1.2, w: 5.9, h: 3.9, fill: { type: "none" }, line: { color: "D5DCE0", width: 0.75 }, objectName: "screenshot frame" });
-  const steps = ["Overview: 420 comments, 4 courses", "Course report + PDF download", "Try a comment in Tajik / Russian", "Explanations: why this label?", "Model evaluation tab"];
+  const steps = ["Overview: 420 comments, 4 courses", "Course report + PDF download", "Try a Tajik comment + why this label", "Real public data: 1,105 comments", "Model evaluation + errors"];
   steps.forEach((t, i) => {
     const y = 1.25 + i * 0.75;
     s.addShape(pres.shapes.OVAL, { x: 0.5, y, w: 0.45, h: 0.45, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: `step ${i + 1} dot` });
@@ -263,9 +311,9 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
   // ============================================================ 12 Challenges
   s = content("Challenges and what we learned", "Demo and reflection");
   const ch = [
-    ["Small data", "321 labels are few for sentiment: expert knowledge (lexicon) added most of the gain"],
+    ["Synthetic vs real data", "Trained on synthetic comments only, the model scored 0.45 on real feedback; adding real data gave 0.69"],
     ["Low-resource Tajik", "Pre-trained models know little Tajik: local data matters"],
-    ["Honest evaluation", "A separate held-out set showed lower, more realistic scores than cross-validation"],
+    ["Sarcasm and mixed comments", "Every model fails on sarcasm; one label per comment is not enough"],
     ["Running on a laptop", "Transformers are slow on CPU, so the fast classical models are the default"],
   ];
   ch.forEach(([h, d], i) => {

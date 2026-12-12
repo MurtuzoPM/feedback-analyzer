@@ -6,16 +6,23 @@ import random
 
 import pandas as pd
 
-from fa.config import DATA_DIR, HELDOUT_CSV, LABELLED_CSV, SAMPLE_SURVEY_CSV
+from fa.config import CHALLENGE_CSV, DATA_DIR, HELDOUT_CSV, LABELLED_CSV, SAMPLE_SURVEY_CSV
+from fa.public_data import PUBLIC_CSV, load_public
 
 
-def read_raw(path):
+def read_raw(path, with_difficulty=False):
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        lang, sent, topic, text = line.split("|", 3)
-        rows.append({"text": text.strip(), "language": lang, "sentiment": sent, "topic": topic})
+        if with_difficulty:
+            lang, sent, topic, diff, text = line.split("|", 4)
+        else:
+            (lang, sent, topic, text), diff = line.split("|", 3), None
+        row = {"text": text.strip(), "language": lang, "sentiment": sent, "topic": topic}
+        if diff:
+            row["difficulty"] = diff
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -80,6 +87,12 @@ if __name__ == "__main__":
     heldout.to_csv(HELDOUT_CSV, index=False)
     survey = make_survey(pd.concat([labelled, heldout]))
     survey.to_csv(SAMPLE_SURVEY_CSV, index=False)
+    challenge = read_raw(DATA_DIR / "raw" / "challenge.txt", with_difficulty=True)
+    challenge.to_csv(CHALLENGE_CSV, index=False)
+    public = load_public()
+    public.to_csv(PUBLIC_CSV, index=False)
+    print(f"challenge set: {len(challenge)} rows; public dataset: {len(public)} comments from "
+          f"{public.student_id.nunique()} students\n{public.groupby(['category', 'sentiment']).size().unstack()}\n")
     print(f"labelled: {len(labelled)} rows\n{labelled.groupby(['language', 'sentiment']).size().unstack()}\n")
     print(f"labelled by topic:\n{labelled.topic.value_counts()}\n")
     print(f"held-out: {len(heldout)} rows; demo survey: {len(survey)} rows")
