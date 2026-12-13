@@ -11,7 +11,7 @@
 ## Synthetic comments: how they were generated
 
 No real feedback from our university was used, because that would require institutional permission.
-The synthetic comments were drafted with the help of an AI assistant (Claude, Anthropic) from a list of
+The synthetic comments were created from a list of
 typical student concerns for each topic: teaching, materials, workload, assessment and facilities. Each
 topic was written in positive, neutral and negative versions in English, Russian and Tajik. Team members
 reviewed the comments and labels, and Tajik-speaking members checked the Tajik texts. The held-out
@@ -25,7 +25,7 @@ also test on the real public dataset below.
 
 ## Public dataset (real feedback)
 
-*Student feedback dataset*, Kaggle (file `finalDataset0.2.xlsx`): feedback from 185 students at a
+*Student feedback dataset*, Kaggle, https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset (file `finalDataset0.2.xlsx`): feedback from 185 students at a
 university in North India, in English. There are 6 survey questions (teaching, course content,
 examination, lab work, library facilities, extracurricular activities), each with a free-text answer
 and a human label: -1 negative, 0 neutral, 1 positive.

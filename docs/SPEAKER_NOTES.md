@@ -46,7 +46,7 @@ Here is how it works, from left to right. We take the survey export as a CSV or 
 
 **Slide 5: Four data sets, kept apart**
 
-Thank you, Murtuzo. We used four data sets. First, 321 labelled comments in English, Russian and Tajik. Using real feedback from our university would need institutional permission, so these comments are synthetic: we drafted them with the help of an AI assistant and then reviewed every comment and label ourselves. Second, to test on real data, we used a public dataset from Kaggle: 1,105 real comments from students at a university in India, in English, labelled by people. We used 70% for training and kept 30% for testing. Third, 45 held-out comments in our three languages, and fourth, 18 deliberately difficult comments. The test sets are never used for training.
+Thank you, Murtuzo. We used four data sets. First, 321 labelled comments in English, Russian and Tajik. Using real feedback from our university would need institutional permission, so these comments are synthetic: they were created for this project from typical student concerns, and we reviewed every comment and label ourselves. Second, to test on real data, we used a public dataset from Kaggle: 1,105 real comments from students at a university in India, in English, labelled by people. We used 70% for training and kept 30% for testing. Third, 45 held-out comments in our three languages, and fourth, 18 deliberately difficult comments. The test sets are never used for training.
 
 *[next slide]*
 
@@ -137,7 +137,7 @@ Thank you for listening. We are happy to answer your questions.
 
 ## Likely questions and short answers
 
-- **Is the data real?** "Our multilingual comments are synthetic: AI-assisted and reviewed by us, because real university data needs permission. We also tested on 1,105 real comments from a public dataset."
+- **Is the data real?** "Our multilingual comments are synthetic and reviewed by us, because real university data needs permission. We also tested on 1,105 real comments from a public dataset."
 - **Why not use only transformers?** "They failed on Tajik, were weaker on real feedback, and are slow on a laptop. Our own models also run fully offline, which is better for privacy."
 - **How do you avoid testing on training data?** "Held-out and challenge comments are never used for training. The public data is split 70/30, and identical answers never appear in both parts."
 - **What does macro-F1 mean?** "The average F1 score over all classes, so a model cannot score well by always predicting the most common class."

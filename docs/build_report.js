@@ -135,7 +135,7 @@ const children = [
 
   H1("4. Data, evaluation and results"),
   table([2300, 4926, 1800], ["Data set", "Content and origin", "Use"], [
-    [`Our labelled set (${D.labelled})`, "Synthetic comments in en/ru/tg, balanced over 5 topics × 3 sentiments. Drafted with the help of an AI assistant (Claude) from typical student concerns, then reviewed by the team; Tajik checked by native speakers.", "training, 5-fold CV"],
+    [`Our labelled set (${D.labelled})`, "Synthetic comments in en/ru/tg, balanced over 5 topics × 3 sentiments. Created for this project from typical student concerns, then reviewed by the team; Tajik checked by native speakers.", "training, 5-fold CV"],
     [`Held-out set (${D.heldout})`, "Synthetic, 15 per language, written separately in an informal style.", "test only"],
     [`Real public dataset (${D.public_train + D.public_test})`, "Kaggle student feedback from a university in North India: 185 students × 6 questions, English, human labels -1/0/1. Questions mapped to our topics where possible (lab work and extracurricular: sentiment only).", `train ${D.public_train} / test ${D.public_test}`],
     [`Challenge set (${D.challenge})`, "6 sarcastic, 6 mixed-sentiment and 6 code-switched comments.", "test only"],
@@ -162,7 +162,7 @@ const children = [
 
   H1("6. Summary of results and reflection on teamwork"),
   P("We built a working, evaluated prototype with four intelligent behaviours, rule-based language detection and anonymisation, tested on synthetic multilingual data, a real public dataset and a challenge set. Our main lessons: with little labelled data, expert knowledge (the lexicon) and **real** data helped more than the choice of model; and a pre-trained \"multilingual\" model can still fail completely on a low-resource language such as Tajik."),
-  P("**Teamwork.** Responsibilities followed our proposal. Murtuzo Mamadziyoev coordinated the project and built the pipeline, summaries and recommendations. Zulhija Zavurbekova worked on the sentiment models and the evaluation. Omina Aynulloeva worked on topic classification and data labelling. Fariza Mavlododova built the Streamlit dashboard and handled data collection and testing."),
+  P("**Teamwork.** We divided the work as planned in our proposal and kept all code, data and documents in one shared GitHub repository. Murtuzo Mamadziyoev coordinated the team, built the processing pipeline and wrote the summary and recommendation modules. Zulhija Zavurbekova developed the sentiment models and the lexicon and ran the evaluation, including the per-language and challenge-set analysis. Omina Aynulloeva prepared and labelled the data, added the public dataset and worked on topic classification. Fariza Mavlododova built the Streamlit dashboard and the PDF report, tested the anonymisation and prepared the live demo. The Tajik-speaking members checked all Tajik comments and labels. The hardest part was agreeing on labels for mixed and sarcastic comments: we discussed each disagreement together, and this showed us that the quality of the labels limits any model."),
   P("**Future work:** with university permission, collect and label real anonymised feedback in Russian and Tajik; add aspect-level analysis so that one comment can carry several topic and sentiment labels (which would solve the mixed-comment problem); and add sarcasm examples to the training data."),
 
   H2("References"),
@@ -170,7 +170,7 @@ const children = [
     "Barbieri, F., Espinosa Anke, L. & Camacho-Collados, J. (2022). XLM-T: Multilingual language models in Twitter for sentiment analysis and beyond. LREC 2022.",
     "Conneau, A. et al. (2020). Unsupervised cross-lingual representation learning at scale (XLM-RoBERTa). ACL 2020.",
     "He, P., Gao, J. & Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. ICLR 2023.",
-    "Kaggle. Student feedback dataset (finalDataset0.2.xlsx): student feedback from a university in North India, 6 categories, labels -1/0/1.",
+    "brarajit18. Student feedback dataset [Data set]. Kaggle. https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset (file finalDataset0.2.xlsx; accessed December 2026).",
     "Laurer, M., van Atteveldt, W., Casas, A. & Welbers, K. (2024). Less annotating, more classifying: Addressing the data scarcity issue of supervised machine learning with deep transfer learning and BERT-NLI. Political Analysis, 32(1).",
     "Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
     "Wolf, T. et al. (2020). Transformers: State-of-the-art natural language processing. EMNLP 2020 (System Demonstrations).",

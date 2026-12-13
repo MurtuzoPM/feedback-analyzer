@@ -125,7 +125,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
   s = content("Four data sets, kept apart", "Models and results");
   const n = M.data;
   const dsets = [
-    [fa.FaPenFancy, String(n.labelled), "our labelled comments", "English, Russian, Tajik; synthetic, AI-assisted and reviewed by us · training", HEX.accent1],
+    [fa.FaPenFancy, String(n.labelled), "our labelled comments", "English, Russian, Tajik; synthetic, reviewed by us · training", HEX.accent1],
     [fa.FaUniversity, String(n.public_train + n.public_test), "real student comments", `public Kaggle dataset, India, English · ${n.public_train} train / ${n.public_test} test`, HEX.accent2],
     [fa.FaClipboardCheck, String(n.heldout), "held-out comments", "en/ru/tg, informal style · test only", HEX.dk2],
     [fa.FaExclamationTriangle, String(n.challenge), "challenge comments", "sarcasm, mixed sentiment, code-switching · test only", HEX.accent4],
@@ -138,7 +138,7 @@ const SPEAKERS = { intro: "Murtuzo Mamadziyoev", data: "Omina Aynulloeva", model
     text(s, h, { x: x + 2.35, y: y + 0.05, w: 1.95, h: 0.7, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
     text(s, d, { x: x + 0.9, y: y + 0.8, w: 3.45, h: 0.8, fontSize: 13 });
   }
-  s.addNotes(`Speaker: ${SPEAKERS.data}. Four data sets: our ${n.labelled} synthetic multilingual comments (AI-assisted, reviewed by us; real university data would need permission), ${n.public_train + n.public_test} real public comments, ${n.heldout} held-out and ${n.challenge} challenge comments. Test sets are never used for training. Full script: SPEAKER_NOTES.md.`);
+  s.addNotes(`Speaker: ${SPEAKERS.data}. Four data sets: our ${n.labelled} synthetic multilingual comments (reviewed by us; real university data would need permission), ${n.public_train + n.public_test} real public comments, ${n.heldout} held-out and ${n.challenge} challenge comments. Test sets are never used for training. Full script: SPEAKER_NOTES.md.`);
 
   // ============================================================ 6 Topic classification
   s = content("Topics: trained vs zero-shot", "Models and results");

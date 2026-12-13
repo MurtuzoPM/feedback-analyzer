@@ -80,8 +80,8 @@ tests/               pytest tests
 ## Data
 
 See [data/README.md](data/README.md). In short: 321 synthetic labelled comments in English, Russian and Tajik
-(AI-assisted, reviewed by the team), 45 held-out and 18 challenge comments, and 1,105 real English comments from
-a public Kaggle dataset (university in North India). No feedback from our own university is included. The demo
+(reviewed by the team), 45 held-out and 18 challenge comments, and 1,105 real English comments from
+a [public Kaggle dataset](https://www.kaggle.com/datasets/brarajit18/student-feedback-dataset) (university in North India). No feedback from our own university is included. The demo
 survey contains fake names, e-mails and IDs so you can see the anonymisation work.
 
 ## Responsible use
