@@ -1,6 +1,24 @@
 [server]
 headless = true
+maxUploadSize = 50
+# Poll our own source files instead of inotify: avoids "OSError: inotify watch limit reached"
+# (the .venv folder alone has more files than Linux allows watches). Auto-reload on save still works.
+fileWatcherType = "poll"
+folderWatchBlacklist = [".venv", "data", "models", "results", "docs", ".git", ".pytest_cache"]
+
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
 [theme]
+base = "light"
 primaryColor = "#1f6f8b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f7f9"
+textColor = "#1d2b36"
+font = "sans-serif"
+baseRadius = "0.6rem"
+borderColor = "#e1e7ec"
+showWidgetBorder = true

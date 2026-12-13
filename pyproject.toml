@@ -1,0 +1,38 @@
+[project]
+name = "feedback-analyzer"
+version = "1.0.0"
+description = "AI analysis of student course feedback in English, Russian and Tajik (COMP3071 group project)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Murtuzo Mamadziyoev" },
+    { name = "Zulhija Zavurbekova" },
+    { name = "Omina Aynulloeva" },
+    { name = "Fariza Mavlododova" },
+]
+dependencies = [
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "streamlit>=1.45",
+    "plotly>=5.20",
+    "fpdf2>=2.8",
+    "matplotlib>=3.8",
+    "joblib>=1.4",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+transformers = ["torch", "transformers>=4.40", "sentencepiece", "protobuf"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["fa", "fa.ui", "fa.ui.tabs"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

@@ -112,6 +112,11 @@ def _matches(text: str, keywords: list[str]) -> bool:
     return any(k in t for k in keywords)
 
 
+def matching_rules(text: str, topic: str) -> list[Rule]:
+    """Rules of the given topic whose keywords occur in one comment (used to explain single predictions)."""
+    return [r for r in RULES if r.topic == topic and _matches(text, r.keywords)]
+
+
 def recommend(df: pd.DataFrame, min_mentions: int = 2, min_negative_share: float = 0.25,
               id_col: str = "response_id") -> list[Recommendation]:
     """Generate prioritised recommendations from an analysed DataFrame."""

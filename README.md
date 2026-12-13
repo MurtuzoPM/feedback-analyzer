@@ -25,7 +25,7 @@ python build_data.py   # builds data/*.csv from data/raw/*.txt and data/external
 python train.py        # trains the classical models into models/
 python evaluate.py --transformers   # writes results/metrics.json + confusion matrices (omit flag for fast run)
 streamlit run app.py   # opens the dashboard at http://localhost:8501
-pytest -q              # tests
+pytest                 # tests
 ```
 
 Optional LLM summaries: set `OPENAI_API_KEY` (default model `gpt-4o-mini`) or `ANTHROPIC_API_KEY`
@@ -53,11 +53,13 @@ course, semester and numeric-rating columns in the sidebar.
 ## Project structure
 
 ```
-app.py               Streamlit dashboard (6 tabs)
+app.py               entry point of the Streamlit dashboard (only wires the parts together)
 build_data.py        raw labelled text -> CSV; generates the demo survey
 train.py             trains classical sentiment + topic models
 evaluate.py          cross-validation, held-out test, per-language metrics, transformer comparison
-fa/
+pyproject.toml       project metadata, dependencies and pytest settings
+.streamlit/          dashboard theme and server settings
+fa/                  the AI package (no Streamlit code)
   config.py          labels, paths, model names
   preprocess.py      cleaning, language detection, anonymisation (rule-based)
   lexicon.py         multilingual sentiment lexicon features
@@ -67,6 +69,11 @@ fa/
   pipeline.py        end-to-end pipeline
   report_pdf.py      PDF report
   public_data.py     loads and splits the real public dataset
+  ui/                the dashboard
+    style.py         theme, CSS, chart template, layout helpers
+    charts.py        Plotly figures
+    sidebar.py       data source, column mapping, model choice, filters
+    tabs/            one module per tab: overview, course_report, comments, try_comment, evaluation, responsible_ai
 data/
   raw/labelled.txt   321 hand-labelled comments (language|sentiment|topic|text)
   raw/heldout.txt    45 separately written test comments (never used for training)
@@ -74,7 +81,7 @@ data/
   external/          real public dataset (Kaggle, finalDataset0.2.xlsx)
   sample_survey.csv  420-response demo survey for 4 courses and 2 semesters
 results/             metrics.json, confusion matrices, held-out predictions
-tests/               pytest tests
+tests/               pytest tests (run with: pytest)
 ```
 
 ## Data
