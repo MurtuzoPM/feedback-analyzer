@@ -12,7 +12,11 @@ Lines in *[brackets]* are actions, not words to say. Speak slowly: about 300 wor
 | 5 | Fariza Mavlododova | 12–13, 15: live demo, responsible AI, closing | ~2.5 min |
 | All | everyone | 14: challenges (one each, about 10 seconds) | ~0.5 min |
 
-**Before class:** Fariza starts the app (`streamlit run app.py`) and leaves the browser open on the Overview tab. The slides run on the same laptop.
+**Before class (Fariza, about 10 minutes before):**
+1. In a terminal: `cd ~/Desktop/ArtificialIntelligence/FeedbackAnalyzer`, then `git pull`, `source .venv/bin/activate` and `streamlit run app.py`.
+2. Open **http://localhost:8501** in the browser yourself (the app does not open a browser tab on its own) and wait until the Overview tab shows the numbers.
+3. Leave the browser on the Overview tab with "Sample survey (demo)" selected. The slides run on the same laptop.
+4. Backup: if the laptop or the app fails, the screenshots on slide 12 and in `docs/screenshots/` show every step.
 
 ---
 
@@ -98,11 +102,11 @@ Thank you, Murtuzo. Let me show you the application running live.
 
 *[switch to the browser, Overview tab]*
 
-This is our demo survey: 420 anonymous comments from four courses and two semesters. 48% are positive and 26% negative, and 34 pieces of personal data were removed automatically.
+This is our demo survey: 420 anonymous comments from four courses and two semesters. The labels at the top show which data and which model we are using. 48% are positive and 26% negative, and 34 pieces of personal data were removed automatically.
 
-*[click Course report, choose COMP2041 Databases, open recommendation 1]*
+*[click Course report, choose COMP2041 Databases, open recommendation 1, point at the Download PDF report button]*
 
-This is one course's report. The summary is generated automatically, and each recommendation shows the exact comments it is based on. Lecturers can download it as a PDF.
+This is one course's report. The summary is generated automatically, and each recommendation shows the exact comments it is based on. Lecturers can download the whole report as a PDF with this button.
 
 *[click Try a comment; type: Синфхона хеле хунук аст ва проектор кор намекунад.]*
 
@@ -111,6 +115,10 @@ A new Tajik comment: "The classroom is very cold and the projector doesn't work.
 *[sidebar: select "Real public dataset (English)"]*
 
 The same dashboard also works on the real public data: 1,105 comments from 185 students.
+
+*[click Model evaluation, scroll to the challenge set and the incorrect examples]*
+
+And here are our test results, measured on data the models never saw during training, including the comments they got wrong.
 
 *[back to the slides]*
 
@@ -142,3 +150,6 @@ Thank you for listening. We are happy to answer your questions.
 - **How do you avoid testing on training data?** "Held-out and challenge comments are never used for training. The public data is split 70/30, and identical answers never appear in both parts."
 - **What does macro-F1 mean?** "The average F1 score over all classes, so a model cannot score well by always predicting the most common class."
 - **Is the LLM required?** "No. Without an API key, the app writes the summary itself from the numbers it calculated."
+- **How is the code organised?** "The AI part is the `fa` package: preprocessing, models, lexicon, recommendations and summaries. The dashboard is separate, in `fa/ui`, with one file per tab, and `app.py` only connects them. We have 11 automated tests."
+- **What does the confusion matrix show?** "Rows are the true labels and columns are the predicted ones. The diagonal is correct. Most mistakes involve neutral: on the real test, 34 of the 45 errors are neutral comments called positive or negative, or the other way round."
+- **What happens with a new university's file?** "Choose 'Upload CSV / Excel', pick the comment column, and the same pipeline runs. No retraining is needed."
